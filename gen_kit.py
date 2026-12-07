@@ -301,6 +301,7 @@ bullets([
     "**Quando Deus responder, escreva a resposta e a data** — e desça a ficha pra base do mural. Ela nunca sai de lá: é o seu Ebenézer.",
 ])
 infobox("A regra de ouro", "**Pedido por escrito, resposta por escrito, data em tudo.** A ficha escrita é contrato de fé: no dia do desânimo, o papel lembra o que a emoção apagou.")
+infobox("As 10 situações do kit", "**1** Casamento · **2** Filhos e jovens · **3** Trabalho e sustento · **4** Saúde · **5** Família · **6** Proteção e batalha · **7** Gratidão · **8** Igreja e líderes · **9** Pessoas difíceis · **10** Decisões — uma situação por página, na ordem. No final: fichas livres pra batalhas com nome próprio.")
 infobox("E quando a situação não estiver no kit?", "As últimas fichas do kit são **livres** — você escolhe o versículo (com a Bíblia ou com a apostila), escreve e prega. Sua batalha específica merece nome próprio.")
 check_overflow("como usar")
 footer()

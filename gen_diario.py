@@ -204,10 +204,17 @@ def day_page(n, semana, tema, vt, vr, desafio, linhas=(2, 3, 3, 2)):
     day_head(n, semana, tema)
     verse_box(vt, vr)
     infobox("Desafio do dia", desafio)
-    field("Hoje eu agradeço por...", linhas[0])
-    field("Meu pedido de hoje", linhas[1])
-    field("O que Deus me falou (escuta)", linhas[2])
-    field("Resposta de Deus — como e quando (preencha quando vier)", linhas[3])
+    if n == 7:
+        # dia de gratidão: sem campo de pedido
+        field("Hoje eu agradeço por (5 coisas — uma por linha)", 5)
+        field("O que Deus me falou (escuta)", 2)
+        field("Resposta de Deus — como e quando (preencha quando vier)", 1)
+        para("Dia de gratidão: nenhum pedido hoje — **a gratidão é a oração de hoje.**", size=9.5, color=GRAY)
+    else:
+        field("Hoje eu agradeço por...", linhas[0])
+        field("Meu pedido de hoje", linhas[1])
+        field("O que Deus me falou (escuta)", linhas[2])
+        field("Resposta de Deus — como e quando (preencha quando vier)", linhas[3])
     check_overflow(f"dia {n}")
     footer()
 
@@ -286,6 +293,7 @@ step("S1", "Fundação · Dias 1 a 7", "O quartel se instala: o lugar, o horári
 step("S2", "A Casa · Dias 8 a 14", "A oração sai do seu umbigo e cobre quem você ama: família, casamento, filhos, trabalho, saúde, ansiedade e perdão — com variantes pra solteiros e pra quem não tem filhos.")
 step("S3", "Batalha e Fortaleza · Dias 15 a 21", "Guerra declarada: nomear a luta real, escutar em silêncio, interceder por outros, revisar o mural, testemunhar e consagrar.")
 infobox("No fim de cada semana", "Depois dos dias 7 e 14 há uma **página de revisão** — não pule ela: é o checkpoint que mostra a Deus (e a você) o que mudou. No dia 21, o diário fecha com seus **Ebenézers**: a lista das respostas dos 21 dias.")
+infobox("Sem a apostila? O quartel em 5 linhas", "1 · Escolha um canto com porta fechável (ou o equivalente) e uma cadeira. 2 · Sobre uma mesinha: Bíblia, este diário (ou fichas) e caneta. 3 · Pregue 3 versículos da sua estação numa parede à frente dos olhos e crie as seções **\"batalha\"** e **\"respondidos\"**. 4 · Reserve **15 minutos fixos** (de manhã é ideal — Salmo 5:3). 5 · Siga este diário por 21 dias: faltou um dia, emende no seguinte. O guia completo com a história, as 7 lições e o método detalhado é a apostila *Quarto de Guerra*.")
 check_overflow("mapa")
 footer()
 

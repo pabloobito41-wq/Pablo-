@@ -120,12 +120,12 @@ def verse_box(text, ref, dark=False, w=CW):
     pdf.set_char_spacing(0)
     pdf.y = y0 + bh + 1
 
-def infobox(t, body, dark=False, w=CW, border=True):
+def infobox(t, body, dark=False, w=CW, border=True, lines=0):
     h_line = 5.2
     pad = 5
     l1 = _lines(t.upper(), w - 12, 4.6, "Sans", "B", 9, spacing=1.4)
     l2 = _lines(body, w - 12, h_line, "Sans", "", 10.5)
-    bh = pad + len(l1) * 4.6 + 2.5 + len(l2) * h_line + pad
+    bh = pad + len(l1) * 4.6 + 2.5 + len(l2) * h_line + pad + (lines * 8 if lines else 0)
     y0 = pdf.y + 3
     pdf.set_fill_color(*(NAVY2 if dark else WHITE))
     if border:
@@ -141,6 +141,12 @@ def infobox(t, body, dark=False, w=CW, border=True):
     pdf.set_font("Sans", "", 10.5)
     pdf.set_text_color(*(BODYD if dark else BODY))
     pdf.multi_cell(w - 12, h_line, body, markdown=True)
+    if lines:
+        pdf.set_draw_color(207, 196, 168)
+        ly = y0 + pad + len(l1) * 4.6 + 2.5 + len(l2) * h_line + 3
+        for _ in range(lines):
+            ly += 8
+            pdf.line(MX + 6, ly, MX + w - 6, ly)
     pdf.y = y0 + bh + 1
 
 def bullets(items, dark=False):
@@ -212,6 +218,70 @@ def checklist(t, items, cream_bg=False):
         pdf.set_x(MX + 6)
         pdf.multi_cell(CW - 12, 6.2, it, markdown=True)
     pdf.y = y0 + bh + 1
+
+def week_notes():
+    bh = 5 + 4.6 + 3 + 3 * 8.5 + 4
+    y0 = pdf.y + 3
+    pdf.set_fill_color(*WHITE)
+    pdf.set_draw_color(*BORD)
+    pdf.rect(MX, y0, CW, bh, "DF")
+    pdf.set_xy(MX + 6, y0 + 4)
+    pdf.set_font("Sans", "B", 9)
+    pdf.set_char_spacing(1.4)
+    pdf.set_text_color(*GOLD)
+    pdf.multi_cell(CW - 12, 4.6, "MINHAS ANOTAÇÕES DA SEMANA")
+    pdf.set_char_spacing(0)
+    pdf.set_draw_color(207, 196, 168)
+    ly = y0 + 4 + 4.6 + 3
+    for _ in range(3):
+        ly += 8.5
+        pdf.line(MX + 6, ly, W - MX - 6, ly)
+    pdf.y = y0 + bh + 1
+
+def mini_ficha(x, w, y0, title, fields):
+    y_save = pdf.y
+    h_line = 4.9
+    pad = 4
+    total = pad + 8 + pad
+    heights = []
+    for lab, cont in fields:
+        if cont == "":
+            heights.append((lab, cont, None, 4.2 + 7.5))
+        else:
+            ll = _lines(cont, w - 12, h_line, "Serif", "", 9.5)
+            heights.append((lab, cont, ll, 4.2 + len(ll) * h_line + 2))
+        total += heights[-1][3]
+    pdf.set_draw_color(*GOLD)
+    pdf.set_line_width(0.6)
+    pdf.rect(x, y0, w, total, "D")
+    pdf.set_line_width(0.2)
+    pdf.set_fill_color(*GOLD)
+    pdf.rect(x, y0, w, 8, "F")
+    pdf.set_xy(x, y0 + 1.6)
+    pdf.set_font("Sans", "B", 8.5)
+    pdf.set_char_spacing(1)
+    pdf.set_text_color(*WHITE)
+    pdf.cell(w, 5, title, align="C")
+    pdf.set_char_spacing(0)
+    yy = y0 + 8 + pad
+    for lab, cont, ll, hh in heights:
+        pdf.set_xy(x + 6, yy)
+        pdf.set_font("Sans", "B", 7.5)
+        pdf.set_char_spacing(1)
+        pdf.set_text_color(*TERRA)
+        pdf.multi_cell(w - 12, 4.2, lab.upper())
+        pdf.set_char_spacing(0)
+        if cont == "":
+            pdf.set_draw_color(207, 196, 168)
+            pdf.line(x + 6, yy + 4.2 + 6, x + w - 6, yy + 4.2 + 6)
+        else:
+            pdf.set_xy(x + 6, yy + 4.2)
+            pdf.set_font("Serif", "", 9.5)
+            pdf.set_text_color(*INK)
+            pdf.multi_cell(w - 12, h_line, cont, markdown=True)
+        yy += hh
+    pdf.y = y_save
+    return total
 
 def day_row(n, t, v, d):
     y0 = pdf.y + 1
@@ -313,6 +383,17 @@ pdf.set_text_color(*BODYD)
 pdf.multi_cell(CW, 14, "A História")
 pdf.y += 3
 para("Sete cenas que contam a guerra de uma família — e a mulher que aprendeu a lutá-la do jeito certo.", size=12, dark=True, color=GOLDL)
+pdf.y += 8
+pdf.set_x(MX)
+pdf.set_font("Serif", "", 17)
+pdf.set_text_color(*GOLDL)
+pdf.multi_cell(CW, 9, "A luta real começa onde ninguém vê.", align="C")
+pdf.set_x(MX)
+pdf.set_font("Sans", "B", 9)
+pdf.set_char_spacing(2)
+pdf.set_text_color(*MUT)
+pdf.multi_cell(CW, 5, "MATEUS 6:6", align="C")
+pdf.set_char_spacing(0)
 ih = img_w("imagens/opt/div-historia.jpg", W)
 pdf.image("imagens/opt/div-historia.jpg", 0, H - ih, w=W)
 footer(dark=True)
@@ -324,13 +405,13 @@ cenas = [
         "Ela é cristã, e é isso que torna a cena tão real: gente de fé também vive guerras. Ir à igreja não cancela a distância que cresceu entre ela e o Tony. E o cansaço de Elizabeth já virou raiva — daquelas que a gente guarda, ensaia na cabeça e volta a guardar.",
     ], None, ("O que está por trás dessa cena", "A guerra de Elizabeth não começou com um grande evento. Começou com pequenas coisas deixadas de lado — conversas que não aconteceram, agradecimentos que viraram cobranças. É assim na vida real: **ninguém acorda um dia num casamento destruído; destrói-se de meia em meia hora, por anos**."),
         ("Marcos 3:25", "Cada casa dividida contra si mesma não pode manter-se de pé."),
-        ("Pra você, agora", "Qual é a \"guerra silenciosa\" da sua casa hoje? Nomeie em uma frase, sem culpa e sem drama — só nomeie. Quem não nomeia a batalha, luta às cegas.")),
+        ("Pra você, agora", "Qual é a \"guerra silenciosa\" da sua casa hoje? Nomeie em uma frase, sem culpa e sem drama — só nomeie. Quem não nomeia a batalha, luta às cegas.", 2)),
     (2, "A senhora que não queria vender a casa", [
         "Elizabeth é corretora de imóveis. Um dia entra na sua vida uma cliente especial: a Srta. Clara, uma senhora de idade, direta, cheia de vida, que precisa vender a própria casa. Durante o processo, a fachada profissional de Elizabeth vai caindo — e Clara percebe o que quase ninguém percebeu: por trás da mulher bem-sucedida existe alguém **exausta de lutar sozinha**.",
         "Clara vê em Elizabeth a si mesma, quarenta anos antes — inclusive os erros que ela cometeu e pagou caro. E faz a pergunta que muda a história inteira: não \"como está seu trabalho?\", mas algo muito mais profundo: **como está o seu coração?** Elizabeth se abre. E pela primeira vez desabafa sobre o marido — quase com ódio.",
     ], None, ("O que está por trás dessa cena", "Deus quase sempre usa **pessoas** pra nos entregar os ponteiros que precisamos. Clara não é uma gênia: é uma mulher que passou pela mesma guerra e aprendeu. Por isso ela reconhece os sintomas na hora. Ninguém sobrevive a batalhas grandes sem mentores — e mentor não é quem tem técnica, é quem **já venceu a luta que você tá travando**."),
         (None, None),
-        ("Pra você, agora", "Quem, na sua vida, já venceu a guerra que você tá travando hoje (casamento, fé, criação de filhos)? Se ninguém vier à mente, essa é a sua primeira missão espiritual: pedir a Deus uma \"Clara\".")),
+        ("Pra você, agora", "Quem, na sua vida, já venceu a guerra que você tá travando hoje (casamento, fé, criação de filhos)? Se ninguém vier à mente, essa é a sua primeira missão espiritual: pedir a Deus uma \"Clara\".", 2)),
     (3, "O diagnóstico: o inimigo não é quem você pensa", [
         "Na conversa decisiva, Elizabeth despeja tudo: o que o Tony faz, o que o Tony deixa de fazer, o que o Tony merecia receber. Clara escuta com paciência — e então interrompe com a frase que quebra o filme ao meio, na melhor tradição da sabedoria bíblica:",
     ], ("O inimigo não é o seu marido. O inimigo vem para roubar, matar e destruir — roubar a sua alegria, matar a sua fé, destruir a sua família. É hora de lutar, Elizabeth.", "a tese de Clara — o eco de João 10:10"),
@@ -377,7 +458,7 @@ for n, t, paras, quote, backbox, vr, aplic in cenas:
     if backbox:
         infobox(backbox[0], backbox[1])
     if aplic:
-        infobox(aplic[0], aplic[1])
+        infobox(aplic[0], aplic[1], lines=aplic[2] if len(aplic) > 2 else 0)
     check_overflow(f"cena {n}")
     footer()
 
@@ -390,6 +471,17 @@ pdf.set_text_color(*BODYD)
 pdf.multi_cell(CW, 14, "As 7 Lições")
 pdf.y += 3
 para("Os princípios que a história ensina — cada um ancorado na Palavra, cada um com um passo de aplicação.", size=12, dark=True, color=GOLDL)
+pdf.y += 8
+pdf.set_x(MX)
+pdf.set_font("Serif", "", 17)
+pdf.set_text_color(*GOLDL)
+pdf.multi_cell(CW, 9, "A Palavra pregada na parede é a espada na mão.", align="C")
+pdf.set_x(MX)
+pdf.set_font("Sans", "B", 9)
+pdf.set_char_spacing(2)
+pdf.set_text_color(*MUT)
+pdf.multi_cell(CW, 5, "EFÉSIOS 6:17", align="C")
+pdf.set_char_spacing(0)
 ih = img_w("imagens/opt/div-licoes.jpg", W)
 pdf.image("imagens/opt/div-licoes.jpg", 0, H - ih, w=W)
 footer(dark=True)
@@ -399,7 +491,7 @@ licoes = [
     (1, "Identifique o inimigo certo", [
         "A maior tática do mal não é vencer você — é **fazer você lutar contra a pessoa errada**. Se você passa anos brigando com o cônjuge, o filho, a mãe, você gasta suas munições num alvo de mentira enquanto o inimigo verdadeiro nem é tocado. Elizabeth descobriu que o Tony não era a guerra; era o território disputado.",
     ], ("A nossa luta não é contra a carne e o sangue, e sim contra os principados e potestades... contra as forças espirituais do mal nas regiões celestes.", "Efésios 6:12"),
-        ("Como aplicar", "Na próxima briga, pare uma vez e pergunte: \"quem é o inimigo REAL aqui?\" — e ore pela pessoa com quem você ia brigar. Não é psicologia: é transferência de teatro de guerra. Você não para de enfrentar problemas; passa a enfrentá-los no plano certo, com a arma certa.")),
+        ("Como aplicar", "Na próxima briga, pare uma vez e pergunte: \"quem é o inimigo REAL aqui?\" — e ore pela pessoa com quem você ia brigar. Não é psicologia: é transferência de teatro de guerra. Você não para de enfrentar problemas; passa a enfrentá-los no plano certo, com a arma certa.", 2)),
     (2, "O secreto é o quartel-general", [
         "Todo exército sério tem um quartel-general: o lugar de onde saem as ordens, onde se traça a estratégia, onde ninguém entra. A sua vida de oração precisa do equivalente. Não é superstição nem decoração — é **uma resposta física à palavra de Jesus**: \"entra no teu aposento, fecha a porta\" (Mateus 6:6).",
         "O lugar importa menos do que a consistência: pode ser um armário, um canto com uma cadeira, a mesa da manhã antes de todos acordarem. O que define o quartel-general é o contrato: **esse lugar significa \"aqui eu luto\"**. Toda vez que você se sentar ali, seu cérebro inteiro já sabe o que acontece naquele espaço.",
@@ -428,7 +520,7 @@ licoes = [
         "Toda a história de Elizabeth chega a você porque alguém contou. É o padrão do Salmo 66: \"vinde, ouvi... e eu contarei o que ele tem feito à minha alma\". Testemunho não é vaidade: é **arquivar a vitória no lugar onde ela fortalece outros soldados**. O que você narra, multiplica.",
         "E há uma razão de guerra: o acusador vive narrando suas derrotas em voz alta. Cada testemunho narrado em voz alta contraprograma a estação — a Bíblia diz que os vencedores vencem \"pela palavra do seu testemunho\" (Apocalipse 12:11).",
     ], ("Vinde, ouvi, todos os que temem a Deus, e eu vos contarei o que ele tem feito à minha alma.", "Salmo 66:16"),
-        ("Como aplicar", "No seu mural, além das fichas de pedido, crie a seção \"respondidos\". E conte a uma pessoa — só uma, essa semana — algo que Deus já fez por você. É treino de voz: quem narra pequenas vitórias ganha coragem pra narrar as grandes.")),
+        ("Como aplicar", "No seu mural, além das fichas de pedido, crie a seção \"respondidos\". E conte a uma pessoa — só uma, essa semana — algo que Deus já fez por você. É treino de voz: quem narra pequenas vitórias ganha coragem pra narrar as grandes.", 2)),
 ]
 for n, t, paras, vr, aplic in licoes:
     page()
@@ -437,7 +529,7 @@ for n, t, paras, vr, aplic in licoes:
     for p in paras:
         para(p)
     verse_box(vr[1], vr[0])
-    infobox(aplic[0], aplic[1])
+    infobox(aplic[0], aplic[1], lines=aplic[2] if len(aplic) > 2 else 0)
     check_overflow(f"licao {n}")
     footer()
 
@@ -450,6 +542,17 @@ pdf.set_text_color(*BODYD)
 pdf.multi_cell(CW, 14, "O Método")
 pdf.y += 3
 para("Da emoção ao hábito: os 5 passos da montagem, a ficha de oração e o Plano dos 21 Dias.", size=12, dark=True, color=GOLDL)
+pdf.y += 8
+pdf.set_x(MX)
+pdf.set_font("Serif", "", 17)
+pdf.set_text_color(*GOLDL)
+pdf.multi_cell(CW, 9, "Teu Pai, que vê em secreto, te recompensará.", align="C")
+pdf.set_x(MX)
+pdf.set_font("Sans", "B", 9)
+pdf.set_char_spacing(2)
+pdf.set_text_color(*MUT)
+pdf.multi_cell(CW, 5, "MATEUS 6:6", align="C")
+pdf.set_char_spacing(0)
 ih = img_w("imagens/opt/div-metodo.jpg", W)
 pdf.image("imagens/opt/div-metodo.jpg", 0, H - ih, w=W)
 footer(dark=True)
@@ -510,7 +613,33 @@ checklist("Checklist do mural", [
 check_overflow("mural")
 footer()
 
-# 24 — PASSOS 4-5
+# 24 — EXEMPLO PRÁTICO (fichas preenchidas)
+page()
+kicker("Pilar 3 · O Método")
+title("Como fica na prática: duas fichas")
+para("O mural deixa de ser abstrato quando você vê fichas de verdade. À esquerda, um pedido no meio da batalha. À direita, um pedido que Deus respondeu — a ficha que sustenta os dias secos.")
+y0 = pdf.y + 3
+hw = (CW - 8) / 2
+t1 = mini_ficha(MX, hw, y0, "FICHA · PEDIDO ATIVO", [
+    ("Pra quem", "Meu marido, R."),
+    ("O pedido", "Que ele encontre um trabalho digno até o fim de março"),
+    ("Versículo de guerra", "\"Pela manhã ouvirás a minha voz\" — Salmo 5:3"),
+    ("Data do pedido", "05 de janeiro"),
+    ("Resposta", "(ainda aguardando — essa ficha fica no meio do mural, bem visível)"),
+])
+t2 = mini_ficha(MX + hw + 8, hw, y0, "FICHA · RESPONDIDO — EBENÉZER", [
+    ("Pra quem", "Minha mãe, C. (saúde)"),
+    ("O pedido", "Que a cirurgia saia tudo bem, de primeira"),
+    ("Versículo de guerra", "\"Cura-me, Senhor, e serei curado\" — Jeremias 17:14"),
+    ("Data do pedido", "10 de fevereiro"),
+    ("Como Deus respondeu", "Cirurgia perfeita, alta em 2 dias. **Respondido em 12 de fevereiro.**"),
+])
+pdf.y = y0 + max(t1, t2) + 2
+para("A ficha ativa fica na camada do meio, de frente pros seus olhos. A respondida desce pra base do mural com a data da resposta — e nunca sai de lá. **No dia em que a fé apertar, é a base do mural que ora por você.**")
+check_overflow("exemplo fichas")
+footer()
+
+# 25 — PASSOS 4-5
 page()
 kicker("Pilar 3 · O Método")
 title("Passos 4 e 5: o horário e a persistência")
@@ -524,7 +653,7 @@ footer()
 page()
 kicker("Pilar 3 · O Método")
 title("A ficha de oração (modelo)")
-para("Uma ficha por situação de batalha. Copie o modelo abaixo no seu caderno, imprima quantas quiser ou use o Kit de Fichas por situação (se você o adquiriu junto). A regra: **pedido por escrito, resposta por escrito, data em tudo**.")
+para("Duas versões pra servir todo mundo: a **completa** (nesta página) e a **minimalista** (página seguinte), pra quem prefere começar simples. Copie no caderno, imprima quantas quiser ou use o Kit de Fichas por situação (se você o adquiriu junto). A regra vale pra as duas: **pedido por escrito, resposta por escrito, data em tudo**.")
 fh = 118
 y0 = pdf.y + 2
 pdf.set_draw_color(*GOLD)
@@ -546,7 +675,44 @@ infobox("Por que escrever", "Pedido escrito é contrato de fé: no dia do desân
 check_overflow("ficha")
 footer()
 
-# 26 — 21 DIAS INTRO
+# 26A — FICHA MINIMALISTA
+page()
+kicker("Pilar 3 · O Método")
+title("A versão minimalista")
+para("Tem gente que trava com ficha cheia de campo. Se é o seu caso, use este formato enxuto — só o essencial. A regra de ouro continua valendo: **pedido por escrito, resposta por escrito, data em tudo.**")
+y0 = pdf.y + 3
+hw = (CW - 8) / 2
+m1 = mini_ficha(MX, hw, y0, "FICHA RÁPIDA · 1", [
+    ("Pra quem / pedido", ""),
+    ("Versículo", ""),
+    ("Data do pedido", ""),
+    ("Resposta + data", ""),
+])
+m2 = mini_ficha(MX + hw + 8, hw, y0, "FICHA RÁPIDA · 2", [
+    ("Pra quem / pedido", ""),
+    ("Versículo", ""),
+    ("Data do pedido", ""),
+    ("Resposta + data", ""),
+])
+y2 = y0 + max(m1, m2) + 4
+m3 = mini_ficha(MX, hw, y2, "FICHA RÁPIDA · 3", [
+    ("Pra quem / pedido", ""),
+    ("Versículo", ""),
+    ("Data do pedido", ""),
+    ("Resposta + data", ""),
+])
+m4 = mini_ficha(MX + hw + 8, hw, y2, "FICHA RÁPIDA · 4", [
+    ("Pra quem / pedido", ""),
+    ("Versículo", ""),
+    ("Data do pedido", ""),
+    ("Resposta + data", ""),
+])
+pdf.y = y2 + max(m3, m4) + 3
+para("Copie o modelo no caderno, imprima ou desenhe à mão — o importante é escrever. Quando o ritmo estiver firme, a versão completa (página anterior) guarda mais contexto pra revisão do mural.")
+check_overflow("ficha minimal")
+footer()
+
+# 27 — 21 DIAS INTRO
 page(dark=True)
 kicker("Pilar 3 · O Método", dark=True)
 title("O Plano dos 21 Dias", dark=True)
@@ -568,9 +734,9 @@ semanas = [
         ("7", "Gratidão no papel", "\"não esqueças nenhum de seus benefícios\" — Salmo 103:2", "Desafio: preencha uma ficha só de gratidão com 5 coisas específicas. Sem pedido hoje."),
     ]),
     ("Plano dos 21 Dias · Semana 2", "Dias 8 a 14 — A casa", [
-        ("8", "Família pelo nome", "\"eu e a minha casa serviremos ao Senhor\" — Josué 24:15", "Desafio: uma ficha por pessoa da casa. Ore por cada nome, uma coisa específica pra cada."),
-        ("9", "Casamento / relacionamento", "\"o cordão de três dobras não se quebra facilmente\" — Eclesiastes 4:12", "Desafio: ore por quem vive com você (ou por você mesmo no amor) — 1 bênção, 1 cura, 1 proteção."),
-        ("10", "Filhos e jovens", "\"todos os teus filhos serão ensinados pelo Senhor\" — Isaías 54:13", "Desafio: ore pelo destino de cada criança/jovem da sua vida. Escreva uma bênção pra cada."),
+        ("8", "Família pelo nome", "\"eu e a minha casa serviremos ao Senhor\" — Josué 24:15", "Desafio: uma ficha por pessoa da casa. Ore por cada nome, uma coisa específica pra cada. Inclua a família extensa: pais, irmãos, avós."),
+        ("9", "Casamento / relacionamento", "\"o cordão de três dobras não se quebra facilmente\" — Eclesiastes 4:12", "Desafio: ore por quem vive com você — 1 bênção, 1 cura, 1 proteção. Se é solteiro(a): ore pela sua futura família ou por um casal próximo."),
+        ("10", "Filhos e jovens", "\"todos os teus filhos serão ensinados pelo Senhor\" — Isaías 54:13", "Desafio: ore pelo destino de cada criança/jovem da sua vida. Sem filhos? Ore pelas crianças da sua família, da igreja ou da vizinhança."),
         ("11", "Trabalho e sustento", "\"fazei-o de coração, como ao Senhor\" — Colossenses 3:23", "Desafio: entregue o trabalho do dia ao Senhor antes de começar. Ore por 1 colega difícil."),
         ("12", "Saúde", "\"Cura-me, Senhor, e serei curado\" — Jeremias 17:14", "Desafio: corpo, mente e sono na ficha. Inclua uma ação prática de cuidado com você."),
         ("13", "Troca de ansiedade", "\"em tudo, pela oração... sejam os vossos pedidos conhecidos\" — Filipenses 4:6", "Desafio: liste suas 3 maiores preocupações e transforme cada uma num pedido escrito na ficha."),
@@ -592,6 +758,7 @@ for kick, t, dias in semanas:
     title(t)
     for n, dt, v, d in dias:
         day_row(n, dt, v, d)
+    week_notes()
     check_overflow(t)
     footer()
 
@@ -608,14 +775,26 @@ para("**Recomendação:** assista (ou revise) o filme *Quarto de Guerra* — War
 check_overflow("final")
 footer()
 
-# 31 — CONTRACAPA
+# 31A — E DEPOIS DOS 21 DIAS?
+page()
+kicker("Pilar 3 · O Método")
+title("E depois dos 21 dias?")
+para("Os 21 dias não são o fim — são a instalação. Depois que o hábito está no lugar, a vida de oração segue em três velocidades. Escolha a sua (ou faça as três):")
+step("1", "Continua o mural", "A guerra continua e o mural cresce: novas fichas, novas estações de versículos a cada mês. Reserve um momento mensal pra revisar a base do mural — as respostas — e agradecer de novo por elas. **O mural maduro é o seu histórico da fidelidade de Deus.**")
+step("2", "Monte o plano próprio", "Agora que você sabe construir, crie o seu: escolha 7 temas da sua estação atual (o que Deus tem falado com você), distribua em 21 dias, defina os versículos e siga. **A estrutura que você aprendeu é reutilizável pra sempre.**")
+step("3", "Convide alguém", "Você conhece alguém que precisa do próprio quartel? Chame essa pessoa pra montar — ore por ela durante a montagem, presenteie com este guia e acompanhe os primeiros dias. **Testemunho multiplicado é vitória multiplicada** (Apocalipse 12:11).")
+verse_box("Orai sem cessar.", "1 Tessalonicenses 5:17 — o próximo passo é seu")
+check_overflow("e agora")
+footer()
+
+# 32 — CONTRACAPA
 page(dark=True)
 pdf.y = 70
 kicker("Sobre este material", dark=True)
 title("Quarto de Guerra\nGuia dos 3 Pilares", dark=True, size=27)
 para("História · Lições · Método — um guia ilustrado pra transformar a emoção que você sentiu na sua cadeira de cinema em hábito diário no seu quartel de oração.", dark=True, size=12)
 pdf.y += 8
-para("Material original, inspirado no tema do filme War Room (2015), que recomendamos como assistida. Nenhuma cena, imagem, personagem ou diálogo do filme é reproduzido aqui. Texto e ilustrações originais. Bíblia citada por referência em traduções de domínio público. Licença de uso pessoal: compartilhe o conteúdo, não o arquivo — a cópia desse material pro próximo soldado é melhor feita com a compra dele.", dark=True, size=9.5, color=MUT)
+para("Material original, inspirado no tema do filme War Room (2015), que recomendamos como assistida. Nenhuma cena, imagem, personagem ou diálogo do filme é reproduzido aqui. Texto e ilustrações originais. Bíblia citada por referência em traduções de domínio público. Licença de uso pessoal — e um pedido, de soldado pra soldado: se este guia te ajudar, presenteie quem você ama com a própria cópia dele. Cada mural merece começar do começo.", dark=True, size=9.5, color=MUT)
 footer(dark=True)
 
 pdf.output("Apostila-Quarto-de-Guerra.pdf")

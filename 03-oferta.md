@@ -1,6 +1,6 @@
 # Fase 3 — Oferta v1: "Quarto de Guerra" (apostila ilustrada)
 
-> **Status:** ✅ **APROVADA pelo Pablo** ("Aprovado", 27/11) · **Produção do FRONT concluída**: apostila de 31 páginas gerada (`Apostila-Quarto-de-Guerra.pdf`) · Pendentes: Kit de Fichas (bump) e Diário dos 21 Dias (upsell).
+> **Status:** ✅ **APROVADA** · **v2 implementada** com as 6 melhorias do review do Pablo (27/11): espaços de anotação nas páginas-chave e fim de semana · página de exemplo com fichas preenchidas (ativa vs respondido) · ficha em 2 versões (completa + minimalista) · Semana 2 com variantes inclusivas · página "E depois dos 21 dias?" (3 caminhos) · frase-chave nos divisores + contracapa reescrita. **34 páginas.**
 > **Formato:** apostila PDF ilustrada (decisão do Pablo). **Conteúdo: os 3 pilares** (história + lições + método).
 
 ---
@@ -81,7 +81,8 @@ O que ela compra é a organização que ninguém deu pra ela:
 - [x] Aprovação geral da oferta ("Aprovado") — R$27, nome, amostras visuais ✓
 - [x] Tom definido: curador bíblico (sem testemunho inventado — quando o Pablo tiver uma história, entra na página de vendas)
 - [x] Público: linguagem neutra no produto; marketing focado na "Ana"
-- [x] Front produzido: apostila 31 páginas ilustradas (Apostila-Quarto-de-Guerra.pdf)
-- [ ] Pablo lê a apostila e valida o conteúdo (o controle de qualidade é a fé dele)
+- [x] Front produzido: apostila **34 páginas ilustradas** (v2 com as 6 melhorias do review do Pablo)
+- [x] Review v1 do Pablo: 6 melhorias — todas implementadas ✓
+- [ ] Pablo valida a v2 (rápido: só as páginas novas e alteradas)
 - [ ] Produzir o bump: Kit de Fichas de Oração (50 fichas por situação)
 - [ ] Produzir o upsell: Diário de Guerra — 21 dias

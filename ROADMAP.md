@@ -10,7 +10,8 @@ Docs antigos arquivados em `arquivo-barbearia/` (história preservada no git).
 
 - Fase 1 (nicho + avatar): ✅ concluída — avatar "Ana", tom de curador bíblico
 - Fase 3 (oferta): ✅ aprovada — apostila R$27 + bump R$13 + upsell R$47
-- Fase 4 (produção): 🟡 FRONT concluído — apostila 31 págs ilustradas gerada ← **VOCÊ ESTÁ AQUI** (faltam bump e upsell)
+- Fase 4 (produção): ✅ **concluída** — apostila 34 págs (v2) + Kit de Fichas 14 págs + Diário 21 Dias 30 págs
+- Fase 5 (plataforma e checkout): ⏳ **VOCÊ ESTÁ AQUI**
 
 ---
 

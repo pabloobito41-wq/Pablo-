@@ -1,6 +1,6 @@
 # Fase 3 — Oferta v1: "Quarto de Guerra" (apostila ilustrada)
 
-> **Status:** ✅ **APROVADA** · **v2 implementada** com as 6 melhorias do review do Pablo (27/11): espaços de anotação nas páginas-chave e fim de semana · página de exemplo com fichas preenchidas (ativa vs respondido) · ficha em 2 versões (completa + minimalista) · Semana 2 com variantes inclusivas · página "E depois dos 21 dias?" (3 caminhos) · frase-chave nos divisores + contracapa reescrita. **34 páginas.**
+> **Status:** ✅ **APROVADA** · **Fase 4 concluída — os 3 produtos estão prontos:** apostila v2 (34 págs, com as 6 melhorias do review) + **Kit de Fichas** (bump R$13, 14 págs, 10 situações × 5 fichas = 50 fichas com versículos + Ebenézers + fichas livres) + **Diário de Guerra 21 Dias** (upsell R$47, 30 págs, ritual dos 15 min, 21 dias guiados, 2 checkpoints, Ebenézers). Pendência: validação única dos 3 pelo Pablo.
 > **Formato:** apostila PDF ilustrada (decisão do Pablo). **Conteúdo: os 3 pilares** (história + lições + método).
 
 ---
@@ -83,6 +83,7 @@ O que ela compra é a organização que ninguém deu pra ela:
 - [x] Público: linguagem neutra no produto; marketing focado na "Ana"
 - [x] Front produzido: apostila **34 páginas ilustradas** (v2 com as 6 melhorias do review do Pablo)
 - [x] Review v1 do Pablo: 6 melhorias — todas implementadas ✓
-- [ ] Pablo valida a v2 (rápido: só as páginas novas e alteradas)
-- [ ] Produzir o bump: Kit de Fichas de Oração (50 fichas por situação)
-- [ ] Produzir o upsell: Diário de Guerra — 21 dias
+- [x] **Bump produzido: Kit de Fichas de Oração** (14 págs · 10 situações × 5 fichas · Ebenézer por página · fichas livres) → `gen_kit.py`
+- [x] **Upsell produzido: Diário de Guerra — 21 Dias** (30 págs · ritual dos 15 min · 21 dias guiados · checkpoints S1/S2 · Ebenézers) → `gen_diario.py`
+- [ ] Pablo valida os 3 produtos de uma vez
+- [ ] Fase 5: escolher plataforma e cadastrar os 3 produtos (bump e upsell como order bump / upsell 1-clique)

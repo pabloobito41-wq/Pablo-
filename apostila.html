@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Quarto de Guerra — Guia dos 3 Pilares</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Helvetica Neue', Arial, sans-serif; color:#2b2b2b; background:#fff; }
+  .page { width:210mm; height:297mm; page-break-after:always; padding:16mm 15mm; overflow:hidden; position:relative; background:#fff; }
+  .navy { background:#1b2a4a; color:#faf6ee; }
+  .cream { background:#faf6ee; }
+  .serif { font-family: Georgia, 'Times New Roman', serif; }
+  .gold { color:#c9a227; }
+  .kicker { font-size:10px; letter-spacing:3px; text-transform:uppercase; color:#c9a227; font-weight:bold; margin-bottom:6mm; }
+  .kicker.on-dark { color:#e5c558; }
+  h1.page-title { font-family:Georgia, serif; font-size:26px; color:#1b2a4a; margin-bottom:4mm; }
+  .navy h1.page-title { color:#faf6ee; }
+  .lead { font-size:12.5px; line-height:1.65; color:#3d3d3d; }
+  .verse-box { background:#faf6ee; border-left:4px solid #c9a227; padding:5mm 6mm; margin:5mm 0; border-radius:0 3mm 3mm 0; }
+  .verse-box p.q { font-family:Georgia, serif; font-style:italic; font-size:12.5px; line-height:1.6; color:#1b2a4a; }
+  .verse-box p.ref { margin-top:2mm; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:#c9a227; font-weight:bold; }
+  .navy .verse-box { background:#24365c; }
+  .navy .verse-box p.q { color:#f5efdf; }
+  .box { border:1.5px solid #e3d9c2; border-radius:3mm; padding:5mm 6mm; margin-top:5mm; background:#fff; }
+  .box h4 { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#b05a3a; margin-bottom:2.5mm; }
+  .box p { font-size:11.5px; line-height:1.6; color:#3d3d3d; }
+  .num-cena { font-family:Georgia, serif; font-size:52px; color:#c9a227; opacity:.55; line-height:1; margin-bottom:2mm; }
+  .divider-img { width:180mm; height:100mm; object-fit:cover; border-radius:4mm; margin-bottom:8mm; }
+  .divider-title { font-family:Georgia, serif; font-size:34px; color:#faf6ee; }
+  .divider-sub { font-size:13px; color:#e5c558; margin-top:3mm; line-height:1.6; }
+  .footer-tag { position:absolute; bottom:8mm; left:15mm; right:15mm; font-size:9px; letter-spacing:2px; text-transform:uppercase; color:#9a9182; text-align:center; }
+  .navy .footer-tag { color:#5c6b8c; }
+  ul.plain { list-style:none; }
+  ul.plain li { font-size:12px; line-height:1.7; padding-left:6mm; position:relative; color:#3d3d3d; margin-bottom:2.5mm; }
+  ul.plain li:before { content:"✦"; position:absolute; left:0; color:#c9a227; }
+  .two-col { display:flex; gap:6mm; }
+  .col { flex:1; }
+  .img-full { width:180mm; border-radius:4mm; }
+  .toc-row { display:flex; align-items:center; gap:5mm; padding:6mm 0; border-bottom:1px solid #eee6d4; }
+  .toc-num { font-family:Georgia, serif; font-size:30px; color:#c9a227; width:18mm; }
+  .toc-t { font-family:Georgia, serif; font-size:16px; color:#1b2a4a; }
+  .toc-d { font-size:11px; color:#6b6455; margin-top:1.5mm; line-height:1.5; }
+  .lesson-head { display:flex; align-items:baseline; gap:4mm; margin-bottom:3mm; }
+  .lesson-n { font-family:Georgia, serif; font-size:40px; color:#c9a227; opacity:.6; line-height:1; }
+  .lesson-t { font-family:Georgia, serif; font-size:20px; color:#1b2a4a; }
+  .step { display:flex; gap:5mm; margin-bottom:6mm; }
+  .step-n { width:11mm; height:11mm; border-radius:50%; background:#c9a227; color:#fff; font-weight:bold; font-size:15px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .step h3 { font-family:Georgia, serif; font-size:15px; color:#1b2a4a; margin-bottom:1.5mm; }
+  .step p { font-size:11.5px; line-height:1.6; color:#3d3d3d; }
+  .check { border:1.5px solid #e3d9c2; border-radius:3mm; padding:5mm 6mm; background:#fff; margin-top:4mm; }
+  .check h4 { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#c9a227; margin-bottom:3mm; }
+  .check p { font-size:11.5px; line-height:2.1; color:#3d3d3d; }
+  .day-row { display:flex; gap:4mm; padding:4.2mm 0; border-bottom:1px dotted #e3d9c2; }
+  .day-n { font-family:Georgia, serif; font-size:17px; color:#c9a227; width:11mm; flex-shrink:0; }
+  .day-body h4 { font-size:12.5px; color:#1b2a4a; margin-bottom:1mm; }
+  .day-body p.v { font-family:Georgia, serif; font-style:italic; font-size:10.5px; color:#8a6d1f; margin-bottom:1mm; }
+  .day-body p.d { font-size:10.5px; line-height:1.5; color:#4a4a4a; }
+  .ficha { border:2px solid #c9a227; border-radius:4mm; padding:6mm 7mm; background:#fffdf6; }
+  .ficha h3 { font-family:Georgia, serif; font-size:15px; color:#1b2a4a; text-align:center; letter-spacing:1px; margin-bottom:4mm; }
+  .ficha .field { margin-bottom:4mm; }
+  .ficha .field label { font-size:9.5px; letter-spacing:2px; text-transform:uppercase; color:#b05a3a; font-weight:bold; display:block; margin-bottom:1.5mm; }
+  .ficha .field .lines { border-bottom:1px solid #cfc4a8; height:7mm; }
+  .ficha .field .lines.thin { height:6mm; }
+</style>
+</head>
+<body>
+
+<!-- ============ CAPA ============ -->
+<div class="page" style="padding:0;">
+  <img src="imagens/capa-quarto-de-guerra.png" style="width:210mm;height:297mm;object-fit:cover;">
+</div>
+
+<!-- ============ BOAS-VINDAS ============ -->
+<div class="page">
+  <div class="kicker">Antes de tudo</div>
+  <h1 class="page-title">Bem-vindo(a) ao seu quartel-general</h1>
+  <p class="lead">Existe uma batalha que ninguém ensina a lutar: a batalha pelo que a gente mais ama. Família, casamento, filhos, fé. A maioria das pessoas luta essa batalha no grito, na correria, no cansaço — e perde não por falta de força, mas por falta de <b>lugar, método e constância</b>.</p>
+  <p class="lead" style="margin-top:4mm">Esta apostila existe pra mudar isso. Ela reúne, num só lugar, três coisas: <b>a história</b> de uma mulher que descobriu um jeito diferente de lutar (contada pelo filme <i>Quarto de Guerra</i>), <b>as 7 lições</b> que essa história ensina (cada uma ancorada na Bíblia) e <b>o método</b> prático pra você montar o seu próprio quarto de guerra e sustentar 21 dias de oração guiada.</p>
+  <div class="verse-box">
+    <p class="q">"Tu, quando orares, entra no teu aposento e, fechando a tua porta, orarás a teu Pai que está em secreto; e teu Pai, que vê em secreto, te recompensará."</p>
+    <p class="ref">Mateus 6:6</p>
+  </div>
+  <h3 class="serif" style="font-size:15px;color:#1b2a4a;margin-top:6mm;margin-bottom:3mm">Como usar esta apostila</h3>
+  <ul class="plain">
+    <li><b>Pilar 1 — A História:</b> leia como quem revisita o filme com novos olhos. Se ainda não assistiu, a história funciona por si só (e ao final recomendamos a assistida).</li>
+    <li><b>Pilar 2 — As Lições:</b> uma por vez. Cada lição tem um versículo, uma explicação e uma pergunta de aplicação. Anote suas respostas.</li>
+    <li><b>Pilar 3 — O Método:</b> execute. Não adianta só ler: o valor tá em montar o cantinho e começar o Plano dos 21 Dias.</li>
+  </ul>
+  <div class="box" style="margin-top:6mm">
+    <h4>Transparência</h4>
+    <p>Este material é <b>inspirado</b> no filme <i>Quarto de Guerra</i> (War Room, 2015), que recomendamos assistir. Não reproduzimos cenas, imagens nem diálogos do filme: toda a história aqui é contada com nossas palavras, e todas as ilustrações são originais. O que ensinamos é a prática bíblica do "quarto secreto" de oração — muito anterior a qualquer filme.</p>
+  </div>
+  <div class="footer-tag">Quarto de Guerra · Guia dos 3 Pilares</div>
+</div>
+
+<!-- ============ SUMÁRIO ============ -->
+<div class="page cream">
+  <div class="kicker">Sumário</div>
+  <h1 class="page-title">O caminho dos 3 pilares</h1>
+  <div style="margin-top:6mm">
+    <div class="toc-row">
+      <div class="toc-num">1</div>
+      <div>
+        <div class="toc-t">A História</div>
+        <div class="toc-d">O filme contado em 7 cenas com nossas palavras: a guerra de uma família e a descoberta que mudou tudo — do casamento em ruínas à restauração.</div>
+      </div>
+    </div>
+    <div class="toc-row">
+      <div class="toc-num">2</div>
+      <div>
+        <div class="toc-t">As 7 Lições</div>
+        <div class="toc-d">Os princípios que a história ensina, cada um ancorado em versículo: o inimigo certo, o lugar secreto, lutar pela família, o mural das vitórias, constância, a Palavra e o testemunho.</div>
+      </div>
+    </div>
+    <div class="toc-row" style="border-bottom:none">
+      <div class="toc-num">3</div>
+      <div>
+        <div class="toc-t">O Método</div>
+        <div class="toc-d">Os 5 passos pra montar seu quarto de guerra, o modelo de ficha de oração e o Plano guiado dos 21 Dias — tema, versículo e desafio pra cada dia.</div>
+      </div>
+    </div>
+  </div>
+  <div class="box" style="margin-top:8mm">
+    <h4>Uma promessa honesta</h4>
+    <p>Este guia não promete milagre instantâneo nem fórmula mágica. Promete <b>estrutura</b>: um lugar, um método e 21 dias de direção. O encontro com Deus é trabalho dEle — a sua parte é aparecer, todos os dias, no secreto.</p>
+  </div>
+  <div class="footer-tag">Quarto de Guerra · Guia dos 3 Pilares</div>
+</div>
+
+<!-- ============ DIVIDER PILAR 1 ============ -->
+<div class="page navy" style="padding:0">
+  <div style="padding:30mm 15mm">
+    <div class="kicker on-dark">Pilar 1</div>
+    <div class="divider-title">A História</div>
+    <p class="divider-sub">Sete cenas que contam a guerra de uma família — e a mulher que aprendeu a lutá-la do jeito certo.</p>
+  </div>
+  <img src="imagens/div-historia.png" style="width:210mm;object-fit:cover;">
+</div>
+
+<!-- ============ CENA 1 ============ -->
+<div class="page">
+  <div class="kicker">Pilar 1 · A História</div>
+  <div class="num-cena">1</div>
+  <h1 class="page-title">O casamento que parece bom por fora</h1>
+  <p class="lead">Elizabeth tem a vida que muita gente quer: carreira de sucesso, casa bonita, uma filha de dez anos, marido que fatura muito. Por fora, tudo brilha. Por dentro, o casamento é um campo de batalha silencioso — discussões que se repetem, um marido sempre viajando, uma filha que aprendeu a se esconder no meio do barulho.</p>
+  <p class="lead" style="margin-top:4mm">Ela é cristã, e é isso que torna a cena tão real: gente de fé também vive guerras. Ir à igreja não cancela a distância que cresceu entre ela e o Tony. E o cansaço de Elizabeth já virou raiva — daquelas que a gente guarda, ensaia na cabeça e volta a guardar.</p>
+  <div class="box">
+    <h4>O que está por trás dessa cena</h4>
+    <p>A guerra de Elizabeth não começou com um grande evento. Começou com pequenas coisas deixadas de lado — conversas que não aconteceram, agradecimentos que viraram cobranças. É assim na vida real: <b>ninguém acorda um dia num casamento destruído; destrói-se de meia em meia hora, por anos</b>.</p>
+  </div>
+  <div class="verse-box">
+    <p class="q">"Cada casa dividida contra si mesma não pode manter-se de pé."</p>
+    <p class="ref">Marcos 3:25</p>
+  </div>
+  <div class="box">
+    <h4>Pra você, agora</h4>
+    <p>Qual é a "guerra silenciosa" da sua casa hoje? Nomeie em uma frase, sem culpa e sem drama — só nomeie. Quem não nomeia a batalha, luta às cegas.</p>
+  </div>
+  <div class="footer-tag">Quarto de Guerra · Guia dos 3 Pilares</div>
+</div>
+
+<!-- ============ CENA 2 ============ -->
+<div class="page">
+  <div class="kicker">Pilar 1 · A História</div>
+  <div class="num-cena">2</div>
+  <h1 class="page-title">A senhora que não queria vender a casa</h1>
+  <p class="lead">Elizabeth é corretora de imóveis. Um dia entra na sua vida uma cliente especial: a Srta. Clara, uma senhora de idade, direta, cheia de vida, que precisa vender a própria casa. Durante o processo, a fachada profissional de Elizabeth vai caindo — e Clara percebe o que quase ninguém percebeu: por trás da mulher bem-sucedida existe alguém <b>exausta de lutar sozinha</b>.</p>
+  <p class="lead" style="margin-top:4mm">Clara vê em Elizabeth a si mesma, quarenta anos antes — inclusive os erros que ela cometeu e pagou caro. E faz a pergunta que muda a história inteira: não "como está seu trabalho?", mas algo muito mais profundo: <b>como está o seu coração?</b> Elizabeth se abre. E pela primeira vez desabafa sobre o marido — quase com ódio.</p>
+  <div class="box">
+    <h4>O que está por trás dessa cena</h4>
+    <p>Deus quase sempre usa <b>pessoas</b> pra nos entregar os ponteiros que precisamos. Clara não é uma gênia: é uma mulher que passou pela mesma guerra e aprendeu. Por isso ela reconhece os sintomas na hora. Ninguém sobrevive a batalhas grandes sem mentores — e mentor não é quem tem técnica, é quem <b>já venceu a luta que você tá travando</b>.</p>
+  </div>
+  <div class="box">
+    <h4>Pra você, agora</h4>
+    <p>Quem, na sua vida, já venceu a guerra que você tá travando hoje (casamento, fé, criação de filhos)? Se ninguém vier à mente, essa é a sua primeira missão espiritual: pedir a Deus uma "Clara".</p>
+  </div>
+  <div class="footer-tag">Quarto de Guerra · Guia dos 3 Pilares</div>
+</div>
+
+<!-- ============ CENA 3 ============ -->
+<div class="page">
+  <div class="kicker">Pilar 1 · A História</div>
+  <div class="num-cena">3</div>
+  <h1 class="page-title">O diagnóstico: o inimigo não é quem você pensa</h1>
+  <p class="lead">Na conversa decisiva, Elizabeth despeja tudo: o que o Tony faz, o que o Tony deixa de fazer, o que o Tony merecia receber. Clara escuta com paciência — e então interrompe com a frase que quebra o filme ao meio, na melhor tradição da sabedoria bíblica:</p>
+  <div class="verse-box">
+    <p class="q">O inimigo não é o seu marido. O inimigo vem para roubar, matar e destruir — roubar a sua alegria, matar a sua fé, destruir a sua família. É hora de lutar, Elizabeth.</p>
+    <p class="ref">a tese de Clara — o eco de João 10:10</p>
+  </div>
+  <p class="lead">A partir daí, tudo muda de lugar: <b>o Tony deixa de ser o alvo e passa a ser a pessoa a ser resgatada</b>. Elizabeth não vai mais lutar CONTRA ele; vai aprender a lutar POR ele. Essa inversão — de acusadora pra intercessora — é o coração de toda a história.</p>
+  <div class="box">
+    <h4>O que está por trás dessa cena</h4>
+    <p>Nós lutamos contra quem nos irrita. A Bíblia mostra que por trás das pessoas existem forças — e que a batalha real não é "carne e sangue". Quando você muda o alvo, muda a arma: gritos e cobranças não servem pra essa guerra; servem oração, Palavra e perseverança.</p>
+  </div>
+  <div class="verse-box">
+    <p class="q">"A nossa luta não é contra a carne e o sangue, e sim contra os principados e potestades... contra as forças espirituais do mal."</p>
+    <p class="ref">Efésios 6:12</p>
+  </div>
+  <div class="footer-tag">Quarto de Guerra · Guia dos 3 Pilares</div>
+</div>
+
+<!-- ============ CENA 4 ============ -->
+<div class="page">
+  <div class="kicker">Pilar 1 · A História</div>
+  <div class="num-cena">4</div>
+  <h1 class="page-title">O armário virou altar</h1>
+  <p class="lead">Clara então mostra a Elizabeth o que há de mais valioso na sua casa — e não é nada que pareça valioso. É um <b>armário</b>. Um closet simples, esvaziado de roupas e cheio de propósito: versículos pregados na parede, anotações de orações, anos de luta registrados ali dentro. O "quarto de guerra".</p>
+  <p class="lead" style="margin-top:4mm">Ali, Clara explica a base de tudo — a própria palavra de Jesus:</p>
+  <div class="verse-box">
+    <p class="q">"Tu, quando orares, entra no teu aposento e, fechando a tua porta, orarás a teu Pai que está em secreto; e teu Pai, que vê em secreto, te recompensará."</p>
+    <p class="ref">Mateus 6:6</p>
+  </div>
+  <p class="lead">Elizabeth, meio incrédula mas desesperada o suficiente pra tentar qualquer coisa, faz a escolha que separa quem assiste de quem vive: <b>limpa o próprio armário, sobe as escadas e ora pela primeira vez como uma guerreira</b> — não como alguém que reclama de Deus, mas como alguém que se alinha a Ele.</p>
+  <div class="box">
+    <h4>O que está por trás dessa cena</h4>
+    <p>O poder nunca esteve no armário. O armário é só um <b>compromisso físico com uma decisão espiritual</b>: "esse assunto tem lugar, horário e prioridade na minha vida". Qualquer canto serve. O que precisa mudar não é a decoração — é a postura.</p>
+  </div>
+  <div class="footer-tag">Quarto de Guerra · Guia dos 3 Pilares</div>
+</div>
+<!-- ============ CENA 5 ============ -->
+<div class="page">
+  <div class="kicker">Pilar 1 · A História</div>
+  <div class="num-cena">5</div>
+  <h1 class="page-title">A batalha no secreto</h1>
+  <p class="lead">Aqui está o trecho mais honesto do filme — e o que quase ninguém conta sobre vida de oração: <b>nos primeiros dias, nada muda por fora</b>. A casa continua a mesma. O Tony continua o mesmo. E Elizabeth ora sem sinais de resposta, com a fé sustentada só pela Palavra pregada na parede e pela constância do compromisso.</p>
+  <p class="lead" style="margin-top:4mm">O que muda primeiro é ela: a ira vai saindo, o olhar sobre o marido vai mudando, as palavras na casa vão pesando menos. Só depois — muito depois — o exterior começa a acompanhar o interior. E há uma cena simbólica forte: quando o mal volta a rondar a casa, Elizabeth não briga; ela <b>vai pro secreto e luta ali</b>, com versículos na mão como quem segura uma espada.</p>
+  <div class="verse-box">
+    <p class="q">"Resisti, porém, ao diabo, e ele fugirá de vós."</p>
+    <p class="ref">Tiago 4:7</p>
+  </div>
+  <div class="box">
+    <h4>O que está por trás dessa cena</h4>
+    <p>Oração não é maquininha de pedidos; é <b>batalha de tempo real</b>. Todo jardineiro rega por semanas antes de ver broto nenhum — e ninguém acha que a rega "não funcionou". Quem desiste no dia 4 nunca verá o dia 40. É a lição mais cara do filme, e a mais negligenciada.</p>
+  </div>
+  <div class="box">
+    <h4>Pra você, agora</h4>
+    <p>Decida AGORA o que você fará quando (não "se") vier o desânimo do dia 3 ou do dia 10: vai ler esta frase e orar mesmo assim? Escreva o compromisso — na sua ficha de oração — com data e assinatura.</p>
+  </div>
+  <div class="footer-tag">Quarto de Guerra · Guia dos 3 Pilares</div>
+</div>
+
+<!-- ============ CENA 6 ============ -->
+<div class="page">
+  <div class="kicker">Pilar 1 · A História</div>
+  <div class="num-cena">6</div>
+  <h1 class="page-title">A queda e a graça</h1>
+  <p class="lead">Enquanto Elizabeth luta no secreto, o Tony despenca por terra: uma escolha desonesta no trabalho é descoberta, e ele perde o emprego, a reputação e o orgulho — de uma vez. O homem que brilhava por fora se vê exposto, envergonhado e sem controle de nada.</p>
+  <p class="lead" style="margin-top:4mm">E aí vem a cena que partes os corações: ele espera a vingança de Elizabeth — a cobrança, o "eu avisei", a humilhação de volta. O que recebe é <b>graça</b>: ela o perdoa, fica ao lado dele e luta com ele, não contra ele. É a primeira vez que ele experimenta de perto o amor que Elizabeth vinha praticando no secreto. E essa graça é o que o desarma — mais que qualquer sermão.</p>
+  <div class="verse-box">
+    <p class="q">"Sobre-tudo isto: revesti-vos de amor, que é o vínculo da perfeição."</p>
+    <p class="ref">Colossenses 3:14</p>
+  </div>
+  <div class="box">
+    <h4>O que está por trás dessa cena</h4>
+    <p>Quem ora por alguém começa a amar esse alguém de verdade — é impossível passar meses no secreto por uma pessoa e continuar odiando ela. A oração não mudou o Tony primeiro; <b>mudou os olhos de Elizabeth primeiro</b>. E olhos mudados viram mãos de graça, e mãos de graça derretem o que anos de briga não derreteram.</p>
+  </div>
+  <div class="footer-tag">Quarto de Guerra · Guia dos 3 Pilares</div>
+</div>
+
+<!-- ============ CENA 7 ============ -->
+<div class="page">
+  <div class="kicker">Pilar 1 · A História</div>
+  <div class="num-cena">7</div>
+  <h1 class="page-title">A vitória que começou no secreto</h1>
+  <p class="lead">O final do filme é de restauração: Tony confessa, se converte de verdade — não o religioso de fachada, mas o homem quebrantado que encontra Deus no chão da sua queda —, a família se reencontra, e a última cena mostra a casa inteira orando junta. A mesma casa que era um campo de batalha virou lugar de adoração.</p>
+  <p class="lead" style="margin-top:4mm">E tem um detalhe que os olhos apressados perdem: a vitória "aconteceu" na cena final, mas <b>foi ganha meses antes, num armário, a portas fechadas, sem ninguém aplaudindo</b>. O secreto definiu o resultado do público. É assim na vida real — e é por isso que esta apostila te leva pro seu secreto.</p>
+  <div class="verse-box">
+    <p class="q">"Teu Pai, que vê em secreto, te recompensará."</p>
+    <p class="ref">Mateus 6:6 (a parte que sustenta tudo)</p>
+  </div>
+  <div class="box">
+    <h4>O fecho da história</h4>
+    <p>Sete cenas, uma linha só: <b>a guerra real da sua família não se vence no sofá da discussão — se vence no lugar secreto da oração</b>. Elizabeth não ganhou por ser mais forte; ganhou por lutar no lugar certo, com a arma certa, na companhia certa. O resto da apostila é exatamente isso, desdobrado pra sua vida.</p>
+  </div>
+  <div class="footer-tag">Quarto de Guerra · Guia dos 3 Pilares</div>
+</div>
+
+<!-- ============ DIVIDER PILAR 2 ============ -->
+<div class="page navy" style="padding:0">
+  <div style="padding:30mm 15mm">
+    <div class="kicker on-dark">Pilar 2</div>
+    <div class="divider-title">As 7 Lições</div>
+    <p class="divider-sub">Os princípios que a história ensina — cada um ancorado na Palavra, cada um com um passo de aplicação.</p>
+  </div>
+  <img src="imagens/div-licoes.png" style="width:210mm;object-fit:cover;">
+</div>
+
+<!-- ============ LIÇÃO 1 ============ -->
+<div class="page">
+  <div class="kicker">Pilar 2 · As 7 Lições</div>
+  <div class="lesson-head">
+    <div class="lesson-n">1</div>
+    <div class="lesson-t">Identifique o inimigo certo</div>
+  </div>
+  <p class="lead">A maior tática do mal não é vencer você — é <b>fazer você lutar contra a pessoa errada</b>. Se você passa anos brigando com o cônjuge, o filho, a mãe, você gasta suas munições num alvo de mentira enquanto o inimigo verdadeiro nem é tocado. Elizabeth descobriu que o Tony não era a guerra; era o território disputado.</p>
+  <div class="verse-box">
+    <p class="q">"A nossa luta não é contra a carne e o sangue, e sim contra os principados e potestades... contra as forças espirituais do mal nas regiões celestes."</p>
+    <p class="ref">Efésios 6:12</p>
+  </div>
+  <div class="box">
+    <h4>Como aplicar</h4>
+    <p>Na próxima briga, pare uma vez e pergunte: "quem é o inimigo REAL aqui?" — e ore pela pessoa com quem você ia brigar. Não é psicologia: é transferência de teatro de guerra. Você não para de enfrentar problemas; passa a enfrentá-los no plano certo, com a arma certa.</p>
+  </div>
+  <div class="footer-tag">Quarto de Guerra · Guia dos 3 Pilares</div>
+</div>
+
+<!-- ============ LIÇÃO 2 ============ -->
+<div class="page">
+  <div class="kicker">Pilar 2 · As 7 Lições</div>
+  <div class="lesson-head">
+    <div class="lesson-n">2</div>
+    <div class="lesson-t">O secreto é o quartel-general</div>
+  </div>
+  <p class="lead">Todo exército sério tem um quartel-general: o lugar de onde saem as ordens, onde se traça a estratégia, onde ninguém entra. A sua vida de oração precisa do equivalente. Não é superstição nem decoração — é <b>uma resposta física à palavra de Jesus</b>: "entra no teu aposento, fecha a porta" (Mateus 6:6).</p>
+  <p class="lead" style="margin-top:3mm">O lugar importa menos do que a consistência: pode ser um armário, um canto com uma cadeira, a mesa da manhã antes de todos acordarem. O que define o quartel-general é o contrato: <b>esse lugar significa "aqui eu luto"</b>. Toda vez que você se sentar ali, seu cérebro inteiro já sabe o que acontece naquele espaço.</p>
+  <div class="verse-box">
+    <p class="q">"Mas tu, quando orares, entra no teu aposento e, fechando a tua porta, orarás a teu Pai que está em secreto."</p>
+    <p class="ref">Mateus 6:6</p>
+  </div>
+  <div class="box">
+    <h4>Como aplicar</h4>
+    <p>Escolha o lugar antes de precisar dele. Guerreiro que escolhe o terreno na hora da batalha já perdeu. O Pilar 3 te leva pela mão nessa montagem.</p>
+  </div>
+  <div class="footer-tag">Quarto de Guerra · Guia dos 3 Pilares</div>
+</div>
+
+<!-- ============ LIÇÃO 3 ============ -->
+<div class="page">
+  <div class="kicker">Pilar 2 · As 7 Lições</div>
+  <div class="lesson-head">
+    <div class="lesson-n">3</div>
+    <div class="lesson-t">Lute PELA sua família, não contra ela</div>
+  </div>
+  <p class="lead">A inversão central do filme: Elizabeth muda de <b>promotora</b> do erro do marido pra <b>advogada de defesa</b> dele no tribunal da oração. Lutar contra é fácil — qualquer um grita, cobra, aponta. Lutar por exige o que só se aprende no secreto: ver a pessoa como terreno a ser resgatado, não como rival a ser vencido.</p>
+  <div class="verse-box">
+    <p class="q">"Eu e a minha casa serviremos ao Senhor."</p>
+    <p class="ref">Josué 24:15</p>
+  </div>
+  <p class="lead" style="margin-top:3mm">Repare: Josué declara isso quando cada um ao redor escolhia seus próprios deuses. Declarar guerra pela casa é uma decisão que se toma <b>só</b>, muitas vezes antes de qualquer sinal de mudança nos outros.</p>
+  <div class="box">
+    <h4>Como aplicar</h4>
+    <p>Pra cada pessoa da sua casa, troque uma cobrança por uma oração esta semana. Se a bronca vier, use como campainha: bronca tocou → horário de orar por essa pessoa. Em 21 dias isso reprograma o clima de uma casa inteira.</p>
+  </div>
+  <div class="footer-tag">Quarto de Guerra · Guia dos 3 Pilares</div>
+</div>
+
+<!-- ============ LIÇÃO 4 ============ -->
+<div class="page">
+  <div class="kicker">Pilar 2 · As 7 Lições</div>
+  <div class="lesson-head">
+    <div class="lesson-n">4</div>
+    <div class="lesson-t">Construa o mural das vitórias</div>
+  </div>
+  <p class="lead">Clara tem duas paredes valiosas: o quarto de guerra (onde luta) e o <b>mural das memórias</b> (onde registra o que Deus já fez). Na Bíblia, Samuel fez o mesmo com uma pedra: chamou de <b>Ebenézer</b> — "até aqui nos ajudou o Senhor" — pra que toda vez que olhasse, lembrasse. Memória é arma: o que está registrado não pode ser roubado pelo desânimo.</p>
+  <div class="verse-box">
+    <p class="q">"Então Samuel tomou uma pedra... e chamou o seu nome Ebenézer, dizendo: Até aqui nos ajudou o Senhor."</p>
+    <p class="ref">1 Samuel 7:12</p>
+  </div>
+  <div class="box">
+    <h4>Como aplicar</h4>
+    <p>Sua versão é o mural de fichas: cada pedido que Deus respondeu ganha uma ficha marcada com a data da resposta. No dia em que a fé estiver seca — e virá —, você luta de novo <b>com o mural na frente</b>: o inimigo aponta pra batalha de hoje; o mural aponta pra todas as que já foram ganhas.</p>
+  </div>
+  <div class="footer-tag">Quarto de Guerra · Guia dos 3 Pilares</div>
+</div>
+<!-- ============ LIÇÃO 5 ============ -->
+<div class="page">
+  <div class="kicker">Pilar 2 · As 7 Lições</div>
+  <div class="lesson-head">
+    <div class="lesson-n">5</div>
+    <div class="lesson-t">Constância vence emoção</div>
+  </div>
+  <p class="lead">O segredo silencioso de Clara: ela não ora quando <i>sente vontade</i> — ora porque é seu costume. E é o mesmo padrão do Daniel, que mesmo sob lei que proibia orar a Deus, <b>continuou fazendo o que sempre fez</b>: três vezes ao dia, de joelhos. Emoção sobe e desce; constância constrói fortaleza.</p>
+  <div class="verse-box">
+    <p class="q">"Três vezes ao dia, ele se punha de joelhos, e orava, e confessava diante do seu Deus, como fazia antes."</p>
+    <p class="ref">Daniel 6:10</p>
+  </div>
+  <p class="lead" style="margin-top:3mm">Repare no final do versículo: <i>como fazia antes</i>. A força de Daniel não estava no fervor daquele dia — estava na rotina que ele não quebrou nem quando quebrar seria mais confortável. Quem espera "sentir vontade" orará duas vezes por semana. Quem tem horário, orará 365.</p>
+  <div class="box">
+    <h4>Como aplicar</h4>
+    <p>Trate o horário de oração como um compromisso inegociável — não "se der", mas "se não der, eu corto outra coisa". 15 minutos fixos valem mais que 2 horas de inspiração semanal. O Plano dos 21 Dias (Pilar 3) existe exatamente pra instalar esse músculo.</p>
+  </div>
+  <div class="footer-tag">Quarto de Guerra · Guia dos 3 Pilares</div>
+</div>
+
+<!-- ============ LIÇÃO 6 ============ -->
+<div class="page">
+  <div class="kicker">Pilar 2 · As 7 Lições</div>
+  <div class="lesson-head">
+    <div class="lesson-n">6</div>
+    <div class="lesson-t">A Palavra é a sua espada</div>
+  </div>
+  <p class="lead">Na cena em que a batalha aperta, Elizabeth não ora com frases vagas — ela <b>declara versículos</b>, com as folhas pregadas na parede diante dos seus olhos. Não é poética desnecessária: é a arma que Paulo descreveu. De todo o armamento espiritual, só um item é descrito como arma de ataque.</p>
+  <div class="verse-box">
+    <p class="q">"Tome sobretudo o escudo da fé... e a espada do Espírito, que é a palavra de Deus."</p>
+    <p class="ref">Efésios 6:16-17</p>
+  </div>
+  <p class="lead" style="margin-top:3mm">Por que espada funciona: medo e mentira atacam com frases — "sua família vai se desfazer", "nada vai mudar", "você não dá conta". Uma frase só se vence com outra frase. Por isso a parede do seu quarto de guerra precisa estar <b>escrita</b>, não "na cabeça": no dia do ataque, a cabeça é o primeiro lugar que trava.</p>
+  <div class="box">
+    <h4>Como aplicar</h4>
+    <p>Escolha 3 versículos de guerra pra sua estação atual (o Plano dos 21 Dias entrega um por dia). Pregue-os, escreva-os, decore o primeiro de cada — e, na hora da luta, declare-os em voz alta. Voz alta não é teatro: é o espírito de quem não sussurra diante de um inimigo.</p>
+  </div>
+  <div class="footer-tag">Quarto de Guerra · Guia dos 3 Pilares</div>
+</div>
+
+<!-- ============ LIÇÃO 7 ============ -->
+<div class="page">
+  <div class="kicker">Pilar 2 · As 7 Lições</div>
+  <div class="lesson-head">
+    <div class="lesson-n">7</div>
+    <div class="lesson-t">Testemunho multiplica a vitória</div>
+  </div>
+  <p class="lead">Toda a história de Elizabeth chega a você porque alguém contou. É o padrão do Salmo 66: "vinde, ouvi... e eu contarei o que ele tem feito à minha alma". Testemunho não é vaidade: é <b>arquivar a vitória no lugar onde ela fortalece outros soldados</b>. O que você narra, multiplica.</p>
+  <div class="verse-box">
+    <p class="q">"Vinde, ouvi, todos os que temem a Deus, e eu vos contarei o que ele tem feito à minha alma."</p>
+    <p class="ref">Salmo 66:16</p>
+  </div>
+  <p class="lead" style="margin-top:3mm">E há uma razão de guerra: o acusador vive narrando suas derrotas em voz alta. Cada testemunho narrado em voz alta <b>contraprogramando a estação</b> — vence não só pela palavra, mas pelo testemunho que declara quem mandou na história (Apocalipse 12:11).</p>
+  <div class="box">
+    <h4>Como aplicar</h4>
+    <p>No seu mural, além das fichas de pedido, crie a seção "respondidos". E conte a uma pessoa — só uma, essa semana — algo que Deus já fez por você. É treino de voz: quem narra pequenas vitórias ganha coragem pra narrar as grandes.</p>
+  </div>
+  <div class="footer-tag">Quarto de Guerra · Guia dos 3 Pilares</div>
+</div>
+
+<!-- ============ DIVIDER PILAR 3 ============ -->
+<div class="page navy" style="padding:0">
+  <div style="padding:30mm 15mm">
+    <div class="kicker on-dark">Pilar 3</div>
+    <div class="divider-title">O Método</div>
+    <p class="divider-sub">Da emoção ao hábito: os 5 passos da montagem, a ficha de oração e o Plano dos 21 Dias.</p>
+  </div>
+  <img src="imagens/div-metodo.png" style="width:210mm;object-fit:cover;">
+</div>
+
+<!-- ============ MÉTODO — VISÃO GERAL ============ -->
+<div class="page">
+  <div class="kicker">Pilar 3 · O Método</div>
+  <h1 class="page-title">Visão geral: os 5 passos</h1>
+  <p class="lead">O método traduz Mateus 6:6 em ações que cabem numa tarde de sábado. Você vai montar um lugar, prepará-lo com significado, instalá-lo na sua rotina e sustentá-lo por 21 dias guiados. Nada aqui exige dinheiro: uma cadeira e uma parede livres já bastam pra começar.</p>
+  <img src="imagens/pagina-exemplo-metodo.png" style="width:150mm;margin-top:5mm;border-radius:3mm;display:block;margin-left:auto;margin-right:auto;">
+  <div class="footer-tag">Quarto de Guerra · Guia dos 3 Pilares</div>
+</div>
+
+<!-- ============ MÉTODO — PASSOS 1 a 3 ============ -->
+<div class="page">
+  <div class="kicker">Pilar 3 · O Método</div>
+  <h1 class="page-title">Passos 1 a 3: o lugar, o espaço, o mural</h1>
+  <div style="margin-top:6mm">
+    <div class="step">
+      <div class="step-n">1</div>
+      <div>
+        <h3>Escolha o lugar</h3>
+        <p>Procure um canto que ofereça <b>porta fechável ou simulação dela</b>: armário, quarto, varanda, o canto da mesa antes do sol nascer. Critérios: 15 minutos sem interrupção, sem TV por perto, espaço pra uma cadeira. Pode ser compartilhado com outra função (seu closet pode voltar a guardar roupa depois de você sair).</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">2</div>
+      <div>
+        <h3>Prepare o espaço</h3>
+        <p>O mínimo: <b>uma cadeira</b> (de preferência desconfortável — dormir aqui não é o objetivo) e <b>uma superfície</b> (mesinha, banco, caixa). Sobre ela: a Bíblia, um caderno ou as fichas de oração, e uma caneta. Se quiser, um luzinha quente ou vela elétrica — o ambiente ensina o corpo: "aqui é guerra, aqui é encontro".</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">3</div>
+      <div>
+        <h3>Monte o mural</h3>
+        <p>A parede dianteira dos seus olhos vira o painel de guerra: versículos de estação, as fichas de pedido em curso e a seção dos <b>respondidos</b> (seu Ebenézer). Detalhes e modelo no próximo passo. Comece pequeno: 3 versículos + 3 fichas já são um mural vivo.</p>
+      </div>
+    </div>
+  </div>
+  <div class="verse-box">
+    <p class="q">"Entrai pelas suas portas com louvor... dai graças e bendizei o seu nome."</p>
+    <p class="ref">Salmo 100:4</p>
+  </div>
+  <div class="footer-tag">Quarto de Guerra · Guia dos 3 Pilares</div>
+</div>
+
+<!-- ============ MÉTODO — MURAL ============ -->
+<div class="page cream">
+  <div class="kicker">Pilar 3 · O Método</div>
+  <h1 class="page-title">O mural em detalhe</h1>
+  <div class="two-col" style="margin-top:5mm">
+    <div class="col">
+      <img src="imagens/mural.png" style="width:80mm;border-radius:3mm;">
+    </div>
+    <div class="col">
+      <p class="lead" style="font-size:11.5px">O mural tem três camadas, de cima pra baixo:</p>
+      <ul class="plain" style="margin-top:3mm">
+        <li><b>Camada de Palavra (topo):</b> os versículos de guerra da sua estação — troque a cada mês ou a cada 21 dias.</li>
+        <li><b>Camada de Batalha (meio):</b> as fichas de pedido ativas, uma por situação, com a data em que começaram.</li>
+        <li><b>Camada de Memória (base):</b> as fichas respondidas, com a data da resposta. É o seu Ebenézer — não retire nunca.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="check">
+    <h4>Checklist do mural</h4>
+    <p>
+      ☐ Parede ou quadro definido &nbsp;&nbsp; ☐ 3 versículos escritos e pregados<br>
+      ☐ 3 fichas de pedido ativas &nbsp;&nbsp; ☐ Seção "respondidos" criada<br>
+      ☐ Uma foto do mural tirada no dia da montagem (você vai querer relembrar o dia 1)
+    </p>
+  </div>
+  <div class="footer-tag">Quarto de Guerra · Guia dos 3 Pilares</div>
+</div>
+
+<!-- ============ MÉTODO — PASSOS 4 e 5 ============ -->
+<div class="page">
+  <div class="kicker">Pilar 3 · O Método</div>
+  <h1 class="page-title">Passos 4 e 5: o horário e a persistência</h1>
+  <div style="margin-top:6mm">
+    <div class="step">
+      <div class="step-n">4</div>
+      <div>
+        <h3>Reserve o horário</h3>
+        <p>O quartel-general sem horário é museu. Escolha um horário que só dependa de você — para a maioria, <b>15 minutos antes da casa acordar</b> funciona (Sl 5:3: "pela manhã ouvirás a minha voz"). Anote no celular como compromisso com nome de guerra: <b>"QUARTEL — 15min"</b>. Se a manhã é impossível na sua rotina, o horário noturno depois que todos dormem serve — o que importa é que o relógio, não o humor, convoque você.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">5</div>
+      <div>
+        <h3>Persista (a regra dos 21 dias)</h3>
+        <p>Hábito não se decide, se instala — e a instalação dói na semana 1. A regra do plano: <b>faltou um dia? não recomece do zero; emende no dia seguinte</b>. Dois dias seguidos perdidos é o único cenário grave — nesse caso, ore mesmo que deitado, mas não deixe o mural esfriar. O que sustenta os 21 dias não é disciplina heroica: é a ficha seguinte sempre visível na parede.</p>
+      </div>
+    </div>
+  </div>
+  <div class="verse-box">
+    <p class="q">"Retenhamos firmes a confissão da esperança, sem hesitar, porque aquele que fez a promessa é fiel."</p>
+    <p class="ref">Hebreus 10:23</p>
+  </div>
+  <div class="footer-tag">Quarto de Guerra · Guia dos 3 Pilares</div>
+</div>
+
+<!-- ============ FICHA DE ORAÇÃO ============ -->
+<div class="page">
+  <div class="kicker">Pilar 3 · O Método</div>
+  <h1 class="page-title">A ficha de oração (modelo)</h1>
+  <p class="lead" style="margin-bottom:5mm">Uma ficha por situação de batalha. Copie o modelo abaixo no seu caderno, imprima quantas quiser ou use o Kit de Fichas por situação (se você o adquiriu junto). A regra: <b>pedido por escrito, resposta por escrito, data em tudo</b>.</p>
+  <div class="ficha">
+    <h3>✦ FICHA DE ORAÇÃO ✦</h3>
+    <div class="field"><label>Pra quem / pela situação</label><div class="lines thin"></div></div>
+    <div class="field"><label>O pedido (seja específico — "que ele encontre trabalho digno em 30 dias")</label><div class="lines"></div><div class="lines thin"></div></div>
+    <div class="field"><label>Versículo de guerra para essa batalha</label><div class="lines thin"></div></div>
+    <div class="field"><label>Data do pedido</label><div class="lines thin"></div></div>
+    <div class="field"><label>Como Deus respondeu + data</label><div class="lines"></div><div class="lines thin"></div></div>
+  </div>
+  <div class="box" style="margin-top:5mm">
+    <h4>Por que escrever</h4>
+    <p>Pedido escrito é contrato de fé: no dia do desânimo, o papel lembra o que a emoção apagou. E resposta escrita é mural: quando Deus responder — e ele responde de modos que às vezes só se reconhecem com a ficha na mão —, a data na folha vira pregação pro seu próprio coração.</p>
+  </div>
+  <div class="footer-tag">Quarto de Guerra · Guia dos 3 Pilares</div>
+</div>
+
+<!-- ============ 21 DIAS — INTRO ============ -->
+<div class="page navy">
+  <div class="kicker on-dark">Pilar 3 · O Método</div>
+  <h1 class="page-title">O Plano dos 21 Dias</h1>
+  <p class="lead" style="color:#e8e2d2">Três semanas pra instalar o hábito que o filme descreve e a Bíblia ordena. Cada dia tem <b>tema, versículo e um desafio de 15 minutos</b>. Não é leitura: é execução — tudo acontece no seu quartel-general, com as fichas na mão.</p>
+  <div style="margin-top:6mm">
+    <div class="step">
+      <div class="step-n">✓</div>
+      <div>
+        <h3 style="color:#faf6ee">A regra de ouro do plano</h3>
+        <p style="color:#e8e2d2">Fez todos os 21? Excelente — mas não é isso que define vitória. <b>Faltou um dia e emendou no seguinte? Vitória igual.</b> O inimigo do plano não é a falha; é a desistência total depois da falha.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">✓</div>
+      <div>
+        <h3 style="color:#faf6ee">O que você vai precisar</h3>
+        <p style="color:#e8e2d2">Quartel montado (passos 1–3) · Bíblia · caderno ou fichas · caneta · 15 minutos no horário que você reservou. Simples de propósito: estrutura forte não precisa de enfeite.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-tag">Quarto de Guerra · Guia dos 3 Pilares</div>
+</div>
+
+<!-- ============ DIAS 1-7 ============ -->
+<div class="page">
+  <div class="kicker">Plano dos 21 Dias · Semana 1</div>
+  <h1 class="page-title">Dias 1 a 7 — Fundação</h1>
+  <div style="margin-top:4mm">
+    <div class="day-row"><div class="day-n">1</div><div class="day-body"><h4>O lugar</h4><p class="v">"entra no teu aposento" — Mateus 6:6</p><p class="d">Desafio: escolha e limpe seu cantinho de guerra. Tire uma foto do dia 1.</p></div></div>
+    <div class="day-row"><div class="day-n">2</div><div class="day-body"><h4>O horário</h4><p class="v">"pela manhã ouvirás a minha voz" — Salmo 5:3</p><p class="d">Desafio: marque o compromisso no celular ("QUARTEL — 15min") e cumpra a primeira sessão.</p></div></div>
+    <div class="day-row"><div class="day-n">3</div><div class="day-body"><h4>O mural</h4><p class="v">"até aqui nos ajudou o Senhor" — 1 Samuel 7:12</p><p class="d">Desafio: pregue 3 versículos e crie as seções do mural (batalha + respondidos).</p></div></div>
+    <div class="day-row"><div class="day-n">4</div><div class="day-body"><h4>Louvor antes do pedido</h4><p class="v">"entrai pelas suas portas com louvor" — Salmo 100:4</p><p class="d">Desafio: os primeiros 3 minutos da sessão são só gratidão e louvor. Pedido só depois.</p></div></div>
+    <div class="day-row"><div class="day-n">5</div><div class="day-body"><h4>A Palavra no mural</h4><p class="v">"a espada do Espírito, que é a palavra de Deus" — Efésios 6:17</p><p class="d">Desafio: escolha o versículo de guerra da sua batalha principal e pregue-o em destaque.</p></div></div>
+    <div class="day-row"><div class="day-n">6</div><div class="day-body"><h4>Sonda-me</h4><p class="v">"Sonda-me, ó Deus, e conhece o meu coração" — Salmo 139:23</p><p class="d">Desafio: ore o Salmo 139:23-24 devagar. Anote o que Deus apontar. Confesse, troque.</p></div></div>
+    <div class="day-row"><div class="day-n">7</div><div class="day-body"><h4>Gratidão no papel</h4><p class="v">"não esqueças nenhum de seus benefícios" — Salmo 103:2</p><p class="d">Desafio: preencha uma ficha só de gratidão com 5 coisas específicas. Sem pedido hoje.</p></div></div>
+  </div>
+  <div class="footer-tag">Quarto de Guerra · Guia dos 3 Pilares</div>
+</div>
+
+<!-- ============ DIAS 8-14 ============ -->
+<div class="page">
+  <div class="kicker">Plano dos 21 Dias · Semana 2</div>
+  <h1 class="page-title">Dias 8 a 14 — A casa</h1>
+  <div style="margin-top:4mm">
+    <div class="day-row"><div class="day-n">8</div><div class="day-body"><h4>Família pelo nome</h4><p class="v">"eu e a minha casa serviremos ao Senhor" — Josué 24:15</p><p class="d">Desafio: uma ficha por pessoa da casa. Ore por cada nome, uma coisa específica pra cada.</p></div></div>
+    <div class="day-row"><div class="day-n">9</div><div class="day-body"><h4>Casamento / relacionamento</h4><p class="v">"o cordão de três dobras não se quebra facilmente" — Eclesiastes 4:12</p><p class="d">Desafio: ore por quem vive com você (ou por você mesmo no amor) — 1 bênção, 1 cura, 1 proteção.</p></div></div>
+    <div class="day-row"><div class="day-n">10</div><div class="day-body"><h4>Filhos e jovens</h4><p class="v">"todos os teus filhos serão ensinados pelo Senhor" — Isaías 54:13</p><p class="d">Desafio: ore pelo destino de cada criança/jovem da sua vida. Escreva uma bênção pra cada.</p></div></div>
+    <div class="day-row"><div class="day-n">11</div><div class="day-body"><h4>Trabalho e sustento</h4><p class="v">"fazei-o de coração, como ao Senhor" — Colossenses 3:23</p><p class="d">Desafio: entregue o trabalho do dia ao Senhor antes de começar. Ore por 1 colega difícil.</p></div></div>
+    <div class="day-row"><div class="day-n">12</div><div class="day-body"><h4>Saúde</h4><p class="v">"Cura-me, Senhor, e serei curado" — Jeremias 17:14</p><p class="d">Desafio: corpo, mente e sono na ficha. Inclua uma ação prática de cuidado com você.</p></div></div>
+    <div class="day-row"><div class="day-n">13</div><div class="day-body"><h4>Troca de ansiedade</h4><p class="v">"em tudo, pela oração... sejam os vossos pedidos conhecidos diante de Deus" — Filipenses 4:6</p><p class="d">Desafio: liste suas 3 maiores preocupações e transforme cada uma num pedido escrito na ficha.</p></div></div>
+    <div class="day-row"><div class="day-n">14</div><div class="day-body"><h4>Perdão</h4><p class="v">"se perdoardes as ofensas..." — Mateus 6:14</p><p class="d">Desafio: ore perdão por UMA pessoa específica — mesmo que a emoção não acompanhe ainda.</p></div></div>
+  </div>
+  <div class="footer-tag">Quarto de Guerra · Guia dos 3 Pilares</div>
+</div>
+
+<!-- ============ DIAS 15-21 ============ -->
+<div class="page">
+  <div class="kicker">Plano dos 21 Dias · Semana 3</div>
+  <h1 class="page-title">Dias 15 a 21 — Batalha e fortaleza</h1>
+  <div style="margin-top:4mm">
+    <div class="day-row"><div class="day-n">15</div><div class="day-body"><h4>Nomeie a luta</h4><p class="v">"nossa luta não é contra a carne e o sangue" — Efésios 6:12</p><p class="d">Desafio: escreva o nome REAL da guerra da sua casa (não a pessoa — a guerra). Declare o versículo em voz alta.</p></div></div>
+    <div class="day-row"><div class="day-n">16</div><div class="day-body"><h4>Secreto mais profundo</h4><p class="v">"orarás a teu Pai que está em secreto" — Mateus 6:6</p><p class="d">Desafio: sessão de hoje sem celular, sem música, sem pressa. Só você e o Pai, portas fechadas.</p></div></div>
+    <div class="day-row"><div class="day-n">17</div><div class="day-body"><h4>Intercessão</h4><p class="v">"orai uns pelos outros" — Tiago 5:16</p><p class="d">Desafio: ligue ou mande mensagem a 1 pessoa pedindo um pedido pra você orar por ela. Ore na hora.</p></div></div>
+    <div class="day-row"><div class="day-n">18</div><div class="day-body"><h4>Ouvido aberto</h4><p class="v">"Fala, que o teu servo ouve" — 1 Samuel 3:10</p><p class="d">Desafio: 5 minutos de silêncio após orar. Sem lista. Ouvido aberto, boca quieta. Anote o que perceber.</p></div></div>
+    <div class="day-row"><div class="day-n">19</div><div class="day-body"><h4>Revisão do mural</h4><p class="v">"retenhamos firmes a confissão da esperança" — Hebreus 10:23</p><p class="d">Desafio: releia todas as fichas desde o dia 1. Marque tudo que já tem resposta — mesmo parcial.</p></div></div>
+    <div class="day-row"><div class="day-n">20</div><div class="day-body"><h4>Testemunho</h4><p class="v">"eu vos contarei o que ele tem feito à minha alma" — Salmo 66:16</p><p class="d">Desafio: conte a 1 pessoa o que Deus fez nesses 20 dias. Voce narrando vitória fortalece outro soldado.</p></div></div>
+    <div class="day-row"><div class="day-n">21</div><div class="day-body"><h4>Consagração</h4><p class="v">"apresenteis os vossos corpos... sacrifício vivo" — Romanos 12:1</p><p class="d">Desafio: reconsagre o cantinho com a oração da página final. Escreva uma carta pra si mesmo no dia 42.</p></div></div>
+  </div>
+  <div class="footer-tag">Quarto de Guerra · Guia dos 3 Pilares</div>
+</div>
+
+<!-- ============ PÁGINA FINAL ============ -->
+<div class="page">
+  <div class="kicker">Pilar 3 · O Método</div>
+  <h1 class="page-title">A oração de consagração</h1>
+  <p class="lead">Chegou o dia de dedicar o seu cantinho. Faça essa oração em pé, no seu quartel, com as mãos na parede do mural — e depois comece a rotina do dia 21:</p>
+  <div class="verse-box">
+    <p class="q">Senhor, este canto simples é a minha resposta ao Teu chamado. Aqui eu fecho a porta do mundo e abro a porta do meu coração. Ensina-me a lutar do Teu jeito: não contra quem eu amo, mas por quem eu amo. Que esta parede lembre as Tuas vitórias quando a minha fé apertar. Eu apresento minha casa, minha família, meu casamento, meus filhos, meu trabalho e os meus dias ao Teu cuidado. Que a minha vida de oração não dependa de emoção, mas de compromisso contigo. Aqui está Teu soldado — todos os dias, no secreto, até o fim. Em nome de Jesus, amém.</p>
+    <p class="ref">Oração de consagração do quartel</p>
+  </div>
+  <img src="imagens/final.png" style="width:180mm;border-radius:3mm;margin-top:5mm;">
+  <p class="lead" style="font-size:11px;margin-top:4mm">Recomendação: assista (ou revise) o filme <b>Quarto de Guerra</b> — War Room, 2015 — depois de montar o seu quartel. Você vai ver a história com outros olhos, porque agora ela é sua também.</p>
+  <div class="footer-tag">Quarto de Guerra · Guia dos 3 Pilares</div>
+</div>
+
+<!-- ============ CONTRACAPA ============ -->
+<div class="page navy">
+  <div style="margin-top:60mm">
+    <div class="kicker on-dark">Sobre este material</div>
+    <h1 class="page-title" style="font-size:30px">Quarto de Guerra<br>Guia dos 3 Pilares</h1>
+    <p class="lead" style="color:#e8e2d2;margin-top:6mm">História · Lições · Método — um guia ilustrado pra transformar a emoção que você sentiu na sua cadeira de cinema em hábito diário no seu quartel de oração.</p>
+    <p class="lead" style="color:#9aa7c2;margin-top:8mm;font-size:10.5px">Material original, inspirado no tema do filme War Room (2015), que recomendamos como assistida. Nenhuma cena, imagem, personagem ou diálogo do filme é reproduzido aqui. Texto e ilustrações originais. Bíblia citada por referência em traduções de domínio público. Licença de uso pessoal: compartilhe o conteúdo, não o arquivo — a cópia desse material pro próximo soldado é melhor feita com a compra dele. 😉</p>
+  </div>
+  <div class="footer-tag">Quarto de Guerra · Guia dos 3 Pilares</div>
+</div>
+
+</body>
+</html>

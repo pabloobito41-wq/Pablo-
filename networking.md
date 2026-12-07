@@ -9,7 +9,7 @@
 
 > Fala, pessoal! Tudo certo? Eu sou o Pablo.
 >
-> Tô começando do zero em vendas online — do zero mesmo: sem audiência, sem produto, nada ainda. Já defini meu nicho (barbearia — vou ensinar corte de cabelo pra quem tá começando, igual eu comecei) e tô montando meu primeiro produto, um ebook. Ainda tá no começo, mas tá andando.
+> Tô começando do zero em vendas online — do zero mesmo: sem audiência, sem produto, nada ainda. Meu nicho agora é vida de oração (me inspirei no filme Quarto de Guerra) — tô montando meu primeiro produto, uma apostila ilustrada. Ainda tá no começo, mas tá andando.
 >
 > Entriei no grupo pra aprender com quem já tá rodando de verdade. Meu plano é aprender fazendo: tenho bastante tempo livre, então se alguém tiver projeto precisando de mão — pesquisa, texto, montar página, o que for — me chama na DM que eu ajudo sem cobrar nada. Pra mim vale é ver o processo por dentro.
 >

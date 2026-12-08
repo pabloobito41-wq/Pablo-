@@ -37,6 +37,22 @@
 | 21–29s | Kit de fichas + diário (aparição rápida) | **+ Kit de Fichas · + Diário dos 21 dias** | "E se quiser ir além: as fichas prontas por situação e o diário guiado dos 21 dias." |
 | 29–35s | Capa da apostila | **"Comece seu Quarto de Guerra hoje →"** | "Clique e comece o seu Quarto de Guerra hoje." |
 
+## VÍDEO 4 — "Deixa eu te mostrar por dentro" (tour do produto)
+
+> **Por que existe:** regra do Pablo — **"pessoas compram de pessoas"**. Mostrar o produto real por dentro cria confiança sem precisar aparecer: mata a maior objeção de produto digital ("será que é bom mesmo?"). O que a pessoa vê no vídeo é exatamente o que ela recebe.
+
+| Tempo | Cena (visual) | Texto na tela | Narração (off) |
+|---|---|---|---|
+| 0–6s | Porta entreaberta (gancho) | **"Deixa eu te mostrar por dentro."** | "Deixa eu te mostrar por dentro... porque eu quero que você saiba exatamente o que você tá comprando." |
+| 6–17s | 6 páginas REAIS da apostila (capa, 7 Lições, método 5 passos, mural, 21 dias, decorrências) com zoom lento | pill **APOSTILA · 34 PÁGINAS** | "A apostila Quarto de Guerra: as 7 lições que preparam o seu coração, o método com os 5 passos pra montar o seu cantinho do jeito certo... e o plano completo de 21 dias, dia a dia." |
+| 17–26s | 4 páginas REAIS do Kit (casamento, saúde, família, batalha) | pill **KIT DE FICHAS · 10 SITUAÇÕES** | "O Kit de Fichas de Oração: fichas prontas pra você imprimir e preencher. Pra casamento, pros filhos, pra família... e as fichas de batalha pra quando a luta apertar." |
+| 26–36s | 4 páginas REAIS do Diário (capa, dia 1, semana 1, teste dos 21 dias) | pill **DIÁRIO · 21 DIAS GUIADOS** | "E o Diário de Guerra: 21 dias guiados, cada dia com versículo, pergunta e espaço pra escrever. Porque é escrevendo que a oração vira hábito." |
+| 36–47s | Capa da apostila | **R$ 27 · "Comece seu Quarto de Guerra hoje →"** | "Tudo isso por R$ 27, e você recebe hoje mesmo. Clique e comece o seu Quarto de Guerra hoje." |
+
+**Quando usar:** Roda 2 de postagem orgânica e como anúncio de remarketing (pra quem já viu os vídeos 1–3 e tá em dúvida). É o vídeo que mais "vende de pessoa pra pessoa" sem mostrar rosto.
+
+**Nota de produção:** entre páginas de texto, transição sempre passa pelo preto (fadeblack) — dissolve entre duas páginas embaralha os textos.
+
 ---
 
 ## Notas de produção (valem pros 3)

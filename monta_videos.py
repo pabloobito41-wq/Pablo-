@@ -12,7 +12,7 @@ import subprocess
 import sys
 
 import imageio_ffmpeg
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 FF = imageio_ffmpeg.get_ffmpeg_exe()
 FT = "/usr/share/fonts/truetype/dejavu/"
@@ -80,6 +80,36 @@ def prep_bg(src, dst):
         sc2.putpixel((0, i), int(200 * (i / bh) ** 1.3))
     im.paste(Image.new("RGB", (SW, bh), NAVY), (0, SH - bh), sc2.resize((SW, bh)))
     im.save(dst)
+
+
+def prep_page(src, dst):
+    """Página PDF centralizada no canvas 2160x3840, navy, com sombra suave."""
+    base = Image.new("RGB", (SW, SH), NAVY)
+    pg = Image.open(src).convert("RGB")
+    tw = SW - 80
+    th = int(pg.size[1] * tw / pg.size[0])
+    pg = pg.resize((tw, th), Image.LANCZOS)
+    y0 = (SH - th) // 2
+    shadow = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
+    ImageDraw.Draw(shadow).rounded_rectangle((28, y0 + 24, SW - 28, y0 + th + 32), 12,
+                                             fill=(0, 0, 0, 255))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(28))
+    base.paste(Image.new("RGB", (SW, SH), (0, 0, 0)), (0, 0),
+               shadow.point(lambda a: a * 45 // 255))
+    base.paste(pg, ((SW - tw) // 2, y0))
+    base.save(dst)
+
+
+def ov_top_pill(label):
+    """Pill dourada do produto no topo (tour do Vídeo 4)."""
+    im = canvas(1080, 180)
+    d = ImageDraw.Draw(im)
+    f = sans_b(42)
+    tw = d.textlength(label, font=f)
+    d.rounded_rectangle(((1080 - tw) / 2 - 44, 30, (1080 + tw) / 2 + 44, 116), 43,
+                        fill=NAVYBox + (190,), outline=GOLD + (255,), width=3)
+    d.text(((1080 - tw) / 2, 55), label, font=f, fill=GOLDL)
+    return im
 
 
 def canvas(w=1080, h=400):
@@ -228,6 +258,14 @@ def chunk_captions(text, maxchars=56):
 
 
 # ---------------- configuração dos 3 vídeos ----------------
+PAGINAS_APO = ["imagens/paginas/apo-01.png", "imagens/paginas/apo-12.png",
+               "imagens/paginas/apo-21.png", "imagens/paginas/apo-24.png",
+               "imagens/paginas/apo-28.png", "imagens/paginas/apo-32.png"]
+PAGINAS_KIT = ["imagens/paginas/kit-01.png", "imagens/paginas/kit-03.png",
+               "imagens/paginas/kit-07.png", "imagens/paginas/kit-13.png"]
+PAGINAS_DIA = ["imagens/paginas/dia-01.png", "imagens/paginas/dia-05.png",
+               "imagens/paginas/dia-12.png", "imagens/paginas/dia-28.png"]
+
 VIDEOS = {
     1: {
         "out": "criativos/video-1-pessoa-errada.mp4",
@@ -280,8 +318,27 @@ VIDEOS = {
                  cta=True, caption="Clique e comece o seu Quarto de Guerra hoje."),
         ],
     },
+    4: {
+        "out": "criativos/video-4-mostrando-por-dentro.mp4",
+        "segs": [
+            dict(bg="imagens/anuncio-3-bg.png", audio="audio/v4-seg1.mp3", style="in",
+                 gancho="Deixa eu te mostrar por dentro.",
+                 caption="Deixa eu te mostrar por dentro — porque eu quero que você saiba exatamente o que você tá comprando.",
+                 gancho_text="Deixa eu te mostrar por dentro."),
+            dict(audio="audio/v4-seg2.mp3", pages=PAGINAS_APO,
+                 pill="APOSTILA · 34 PÁGINAS",
+                 caption="A apostila Quarto de Guerra: as 7 lições que preparam o seu coração, o método com os 5 passos pra montar o seu cantinho do jeito certo — e o plano completo de 21 dias, dia a dia."),
+            dict(audio="audio/v4-seg3.mp3", pages=PAGINAS_KIT,
+                 pill="KIT DE FICHAS · 10 SITUAÇÕES",
+                 caption="O Kit de Fichas de Oração: fichas prontas pra você imprimir e preencher. Pra casamento, pros filhos, pra família — e as fichas de batalha pra quando a luta apertar."),
+            dict(audio="audio/v4-seg4.mp3", pages=PAGINAS_DIA,
+                 pill="DIÁRIO · 21 DIAS GUIADOS",
+                 caption="E o Diário de Guerra: 21 dias guiados, cada dia com versículo, pergunta e espaço pra escrever. Porque é escrevendo que a oração vira hábito."),
+            dict(bg="imagens/capa-quarto-de-guerra.png", audio="audio/v4-seg5.mp3", style="in",
+                 cta=True, caption="Tudo isso por R$ 27 — e você recebe hoje mesmo."),
+        ],
+    },
 }
-
 LEAD = 0.15   # silêncio antes da narração
 TAIL = 0.40   # respiro no fim de cada segmento
 
@@ -311,13 +368,21 @@ def build_segment(seg, tmp, idx, vid):
     cap_chunks = chunk_captions(seg["caption"])
     total_chars = sum(len(c) for c in cap_chunks)
     cum = 0.0
+    wins = []
     for i, ch in enumerate(cap_chunks):
         t0 = LEAD + da * cum / total_chars
         cum += len(ch)
         t1 = LEAD + da * cum / total_chars
+        wins.append([t0, t1])
+    # sem sobreposição: cada legenda estende só até o início da próxima
+    for i in range(len(wins) - 1):
+        wins[i][1] = min(wins[i][1] + 0.25, wins[i + 1][0] - 0.02)
+    wins[-1][1] = min(wins[-1][1] + 0.3, dseg)
+    for i, ch in enumerate(cap_chunks):
+        t0, t1 = wins[i]
         p = f"{tmp}/cap{idx}_{i}.png"
         ov_caption(ch).save(p)
-        ovls.append((p, 1610, t0, min(t1 + 0.25, dseg)))
+        ovls.append((p, 1610, t0, t1))
 
     if "gancho" in seg:
         frac = len(seg["gancho_text"]) / max(1, len(seg["caption"]))
@@ -376,14 +441,93 @@ def build_segment(seg, tmp, idx, vid):
     return out_seg
 
 
+def build_tour_segment(seg, tmp, idx):
+    """Segmento-tour: sequência de páginas com zoom lento + fade, pill no topo."""
+    audio = seg["audio"]
+    da = probe_dur(audio)
+    dseg = round(da + LEAD + TAIL, 3)
+    pages, n, xf = seg["pages"], len(seg["pages"]), 0.4
+    T = (dseg + (n - 1) * xf) / n  # visual cobre exatamente dseg
+    clips = []
+    for k, ppath in enumerate(pages):
+        bgp = f"{tmp}/tour{idx}_p{k}.png"
+        prep_page(ppath, bgp)
+        nfr = max(2, int(round(T * 30)))
+        z = (f"1.0+0.08*on/{nfr}" if k % 2 == 0 else f"1.08-0.08*on/{nfr}")
+        c = f"{tmp}/tour{idx}_c{k}.mp4"
+        run([FF, "-y", "-i", bgp,
+             "-vf", f"zoompan=z='{z}':x='iw/2-(iw/zoom)/2':y='ih/2-(ih/zoom)/2':d={nfr}:s={W}x{H}:fps=30,format=yuv420p",
+             "-frames:v", str(nfr), "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", c])
+        clips.append(c)
+
+    inputs, fcl, last, off = [], "", "0:v", T - xf
+    for k, c in enumerate(clips):
+        inputs += ["-i", c]
+        if k > 0:
+            nxt = f"x{k}"
+            fcl += f"[{last}][{k}:v]xfade=transition=fadeblack:duration=0.3:offset={off:.2f}[{nxt}];"
+            last, off = nxt, off + T - xf
+    fcl = fcl.rstrip(";")
+    run([FF, "-y", *inputs, "-filter_complex", fcl, "-map", f"[{last}]",
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p",
+         f"{tmp}/tour{idx}_xf.mp4"])
+
+    # overlays: pill do produto no topo + legendas sincronizadas
+    ovls = []
+    p = f"{tmp}/tourpill{idx}.png"
+    ov_top_pill(seg["pill"]).save(p)
+    ovls.append((p, 150, 0.0, dseg))
+    cap_chunks = chunk_captions(seg["caption"])
+    total_chars = sum(len(c) for c in cap_chunks)
+    cum = 0.0
+    wins = []
+    for i, ch in enumerate(cap_chunks):
+        t0 = LEAD + da * cum / total_chars
+        cum += len(ch)
+        t1 = LEAD + da * cum / total_chars
+        wins.append([t0, t1])
+    for i in range(len(wins) - 1):
+        wins[i][1] = min(wins[i][1] + 0.25, wins[i + 1][0] - 0.02)
+    wins[-1][1] = min(wins[-1][1] + 0.3, dseg)
+    for i, ch in enumerate(cap_chunks):
+        t0, t1 = wins[i]
+        p = f"{tmp}/cap{idx}_{i}.png"
+        ov_caption(ch).save(p)
+        ovls.append((p, 1610, t0, t1))
+
+    ov_video = f"{tmp}/seg{idx}_ov.mp4"
+    inputs, fcl, last = ["-i", f"{tmp}/tour{idx}_xf.mp4"], "", "0:v"
+    for j, (p, y, t0, t1) in enumerate(ovls):
+        inputs += ["-i", p]
+        nxt = f"v{j+1}"
+        fcl += f"[{last}][{j+1}:v]overlay=0:{y}:enable='between(t,{t0},{t1})'[{nxt}];"
+        last = nxt
+    fcl = fcl.rstrip(";")
+    run([FF, "-y", *inputs, "-filter_complex", fcl, "-map", f"[{last}]",
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p",
+         ov_video])
+
+    aout = f"{tmp}/seg{idx}.m4a"
+    run([FF, "-y", "-i", audio,
+         "-af", f"aformat=channel_layouts=stereo,adelay={int(LEAD*1000)}|{int(LEAD*1000)},apad=pad_dur={TAIL}",
+         "-ar", "44100", "-ac", "2", "-t", str(dseg), "-c:a", "aac", "-b:a", "160k", aout])
+    out_seg = f"{tmp}/seg{idx}_final.mp4"
+    run([FF, "-y", "-i", ov_video, "-i", aout, "-map", "0:v", "-map", "1:a",
+         "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", out_seg])
+    return out_seg
+
+
 def build_video(n):
     cfg = VIDEOS[n]
     tmp = f"tmp_video{n}"
     os.makedirs(tmp, exist_ok=True)
     parts = []
     for i, seg in enumerate(cfg["segs"], 1):
-        print(f"  seg {i}/3 ...", flush=True)
-        parts.append(build_segment(seg, tmp, i, n))
+        print(f"  seg {i}/{len(cfg['segs'])} ...", flush=True)
+        if "pages" in seg:
+            parts.append(build_tour_segment(seg, tmp, i))
+        else:
+            parts.append(build_segment(seg, tmp, i, n))
     lst = f"{tmp}/list.txt"
     with open(lst, "w") as f:
         for p in parts:

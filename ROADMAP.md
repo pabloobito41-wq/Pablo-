@@ -9,9 +9,11 @@
 Docs antigos arquivados em `arquivo-barbearia/` (história preservada no git).
 
 - Fase 1 (nicho + avatar): ✅ concluída — avatar "Ana", tom de curador bíblico
+- Fase 2 (dores e linguagem): ✅ concluída — 10 dores mapeadas, 5 dores-núcleo escolhidas, Pinterest confirmado como canal #1 → `02-pesquisa-dores.md` (validação do Pablo pendente)
 - Fase 3 (oferta): ✅ aprovada — apostila R$27 + bump R$13 + upsell R$47
-- Fase 4 (produção): ✅ **concluída** — apostila 34 págs (v2) + Kit de Fichas 14 págs + Diário 21 Dias 30 págs
-- Fase 5 (plataforma e checkout): ⏳ **VOCÊ ESTÁ AQUI**
+- Fase 4 (produção): ✅ **concluída** — apostila 34 págs (v2) + Kit de Fichas 14 págs + Diário 21 Dias 30 págs (validação dos 3 pendente)
+- Fase 5 (plataforma e checkout): ⏳ próxima — paralela à validação
+- Atenção/tráfego (Fase 7): 🌱 plantio adiantado — plano "1 dor = 1 semana de conteúdo" pronto na Fase 2; perfis ainda não criados
 
 ---
 
@@ -33,10 +35,10 @@ Docs antigos arquivados em `arquivo-barbearia/` (história preservada no git).
 
 ---
 
-## Fase 2 — Pesquisa de dores e linguagem ⏳
+## Fase 2 — Pesquisa de dores e linguagem ✅
 
-**Como:** buscar a linguagem real de quem quer melhorar a oração (comentários de devocionais, grupos, Pinterest) + validação do Pablo.
-**Entregável:** 20–30 dores/desejos na linguagem do público → `02-pesquisa-dores.md`
+**Concluída (27/11):** 10 dores mapeadas na linguagem real + 5 dores-núcleo (mente viaja · não mantém constância · Deus não responde · família em guerra · montar o cantinho) + canais confirmados (Pinterest BR = canal #1 do nicho) + banco de frases pra copy.
+**Entregável:** `02-pesquisa-dores.md` — validação do Pablo pendente.
 
 ---
 

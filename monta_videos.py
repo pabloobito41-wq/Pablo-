@@ -253,7 +253,8 @@ def chunk_captions(text, maxchars=56):
     if cur:
         out.append(cur)
     if len(out) > 1 and len(out[-1]) < 18:
-        out[-2] += " " + out.pop()
+        merged = out.pop()
+        out[-1] += " " + merged
     return out
 
 
@@ -460,17 +461,20 @@ def build_tour_segment(seg, tmp, idx):
              "-frames:v", str(nfr), "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", c])
         clips.append(c)
 
-    inputs, fcl, last, off = [], "", "0:v", T - xf
-    for k, c in enumerate(clips):
-        inputs += ["-i", c]
-        if k > 0:
-            nxt = f"x{k}"
-            fcl += f"[{last}][{k}:v]xfade=transition=fadeblack:duration=0.3:offset={off:.2f}[{nxt}];"
-            last, off = nxt, off + T - xf
-    fcl = fcl.rstrip(";")
-    run([FF, "-y", *inputs, "-filter_complex", fcl, "-map", f"[{last}]",
-         "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p",
-         f"{tmp}/tour{idx}_xf.mp4"])
+    if n == 1:
+        run(["cp", clips[0], f"{tmp}/tour{idx}_xf.mp4"])
+    else:
+        inputs, fcl, last, off = [], "", "0:v", T - xf
+        for k, c in enumerate(clips):
+            inputs += ["-i", c]
+            if k > 0:
+                nxt = f"x{k}"
+                fcl += f"[{last}][{k}:v]xfade=transition=fadeblack:duration=0.3:offset={off:.2f}[{nxt}];"
+                last, off = nxt, off + T - xf
+        fcl = fcl.rstrip(";")
+        run([FF, "-y", *inputs, "-filter_complex", fcl, "-map", f"[{last}]",
+             "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p",
+             f"{tmp}/tour{idx}_xf.mp4"])
 
     # overlays: pill do produto no topo + legendas sincronizadas
     ovls = []
